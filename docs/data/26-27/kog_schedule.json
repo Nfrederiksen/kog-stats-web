@@ -86,14 +86,14 @@
     "location": "Konradsbergshallen",
     "dateLabel": "Sat 28.Nov 16:45",
     "tipoff": "2026-11-28T16:45:00+01:00",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "upcoming",
-    "kogScore": null,
-    "opponentScore": null,
-    "pointDiff": null,
-    "result": null,
-    "hasStats": false
+    "homeScore": 90,
+    "awayScore": 57,
+    "status": "played",
+    "kogScore": 90,
+    "opponentScore": 57,
+    "pointDiff": 33,
+    "result": "win",
+    "hasStats": true
   },
   {
     "matchId": 32726852,

@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-11-23T09:17:46.740271+00:00",
+  "generatedAt": "2026-11-30T16:31:39.339662+00:00",
   "gamesProcessed": [],
   "playersTracked": 16,
   "teamRecords": {
     "highestScore": {
-      "gameId": 32726810,
-      "opponent": "Skuru Basket",
-      "kogPoints": 74,
-      "opponentPoints": 67,
-      "pointDiff": 7
+      "gameId": 32726843,
+      "opponent": "Nyn\u00e4shamn BBK",
+      "kogPoints": 90,
+      "opponentPoints": 57,
+      "pointDiff": 33
     },
     "biggestWin": {
-      "gameId": 32726810,
-      "opponent": "Skuru Basket",
-      "kogPoints": 74,
-      "opponentPoints": 67,
-      "pointDiff": 7
+      "gameId": 32726843,
+      "opponent": "Nyn\u00e4shamn BBK",
+      "kogPoints": 90,
+      "opponentPoints": 57,
+      "pointDiff": 33
     },
     "toughestLoss": {
       "gameId": 32726822,

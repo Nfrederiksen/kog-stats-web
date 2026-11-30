@@ -177,5 +177,45 @@
       "Protect the paint without leaving a layup uncontested in a close finish.",
       "This review uses the score sheet and KOG’s account. The protocol does not record misses, rebounds, turnovers, minutes or game-clock times."
     ]
+  },
+  {
+    "seasonKey": "26-27",
+    "matchId": 32726843,
+    "title": "KOG Coach Debrief",
+    "summary": "KOG beat Nynäshamn BBK 90–57 at home, leading 42–22 at halftime and 61–41 after three quarters. KOG closed with a 29–16 fourth quarter. Nine KOG players scored, led by Hawsoon Jobe with 21.",
+    "source": "Official match protocol: Kungsholmen OG 90–57 Nynäshamn BBK, 28 November 2026.",
+    "highlights": [
+      {
+        "title": "Built the lead in the first half",
+        "stat": "Q1 20–12 · halftime 42–22",
+        "note": "KOG won both opening quarters and carried a 20-point lead into halftime."
+      },
+      {
+        "title": "Scoring came from across the group",
+        "stat": "Hawsoon Jobe 21 · Randall Brar Kalala 16 · Axel Forsberg 12",
+        "note": "The three leaders combined for 49 points; all nine KOG players listed in the box score scored."
+      },
+      {
+        "title": "Finished with the strongest quarter",
+        "stat": "Q4 KOG 29 · Nynäshamn 16",
+        "note": "KOG extended a 20-point lead entering the fourth to a 33-point final margin."
+      },
+      {
+        "title": "Won the two-point scoring margin",
+        "stat": "KOG 34×2PT · Nynäshamn 18×2PT",
+        "note": "KOG created a +16 margin in made two-pointers, alongside 6 made threes and 4 free throws."
+      },
+      {
+        "title": "Controlled the final score throughout",
+        "stat": "KOG 90 · Nynäshamn 57",
+        "note": "The period scores reconcile to the official final: 20–12, 22–10, 19–19, 29–16."
+      }
+    ],
+    "takeaways": [
+      "Keep the balanced scoring and first-half energy; nine players contributed points.",
+      "Carry the defensive concentration into the fourth quarter; Nynäshamn scored 16 in the final period.",
+      "Stay disciplined: KOG recorded 12 team fouls to Nynäshamn’s 8.",
+      "This is a scorebook-based debrief. The protocol records made baskets, free throws, fouls and event order, but not misses, rebounds, turnovers, attempts or minutes."
+    ]
   }
 ]
