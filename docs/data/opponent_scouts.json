@@ -171,5 +171,41 @@
       "Do not relax with a lead. Hybrid has shown it can make a strong second-half run; keep communicating and execute through all four quarters.",
       "This is a five-game sample. The roster and jersey numbers changed repeatedly, so adjust matchups to the players who actually dress."
     ]
+  },
+  {
+    "seasonKey": "26-27",
+    "opponent": "Nynäshamn BBK",
+    "title": "Nynäshamn Game Plan",
+    "summary": "Before the November 28 matchup, Nynäshamn was 4–2 across six unique protocols, averaging 59.5 points scored and 61.2 allowed. #15 Minton Hagdahl led the team in each of its last two games. The score sheets show a two-point-heavy offense: 116 made twos, 25 threes, and 50 free throws.",
+    "source": "Six unique Nynäshamn protocols from Sep 19–Nov 21, 2026; duplicate copies of the Nov 7 Tumba sheet counted once.",
+    "players": [
+      {
+        "name": "#15 Minton Hagdahl",
+        "stat": "18 vs Tumba · 20 vs KFUM Huddinge",
+        "note": "Nynäshamn’s leading scorer in its last two games. Locate him early, contest his catches, and keep a second defender ready when he attacks."
+      },
+      {
+        "name": "#13 Liam Jergander",
+        "stat": "12 vs IK Hephata · 12 vs KFUM Huddinge",
+        "note": "A steady secondary scorer in those two games. Communicate the matchup and do not leave him free on cuts or kick-outs."
+      },
+      {
+        "name": "#4 Nils Rihards Blüms",
+        "stat": "13 vs IK Hephata · 12 vs Tumba",
+        "note": "Another reliable scoring option. Keep track of him when help shifts toward Hagdahl and Jergander."
+      },
+      {
+        "name": "#10 William Källström · check availability",
+        "stat": "17 vs DISK · 15 vs Hybrid · 14 vs Duga",
+        "note": "He scored heavily in the first three reports, but the latest protocol lists him as assistant coach, not in the player box. Confirm his status before tip-off."
+      }
+    ],
+    "plan": [
+      "Protect the paint and contest vertically: across these six protocols Nynäshamn made 116 two-pointers compared with 25 threes.",
+      "Stay disciplined and avoid reaching. They made 50 free throws in the sample, about 8.3 per game.",
+      "Find #15 first, then account for #13 and #4 as secondary scorers. Check #10’s availability at warm-ups.",
+      "Keep concentration through every quarter. In the latest game they scored only 6 in Q2, then 20 in Q4.",
+      "The protocols do not record defensive coverages, rebounds, assists, turnovers, or attempts; read their scheme early and adjust to what is on court."
+    ]
   }
 ]
