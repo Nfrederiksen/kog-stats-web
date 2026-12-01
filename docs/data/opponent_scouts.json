@@ -207,5 +207,51 @@
       "Keep concentration through every quarter. In the latest game they scored only 6 in Q2, then 20 in Q4.",
       "The protocols do not record defensive coverages, rebounds, assists, turnovers, or attempts; read their scheme early and adjust to what is on court."
     ]
+  },
+  {
+    "seasonKey": "26-27",
+    "opponent": "KFUM Huddinge Basketklubb",
+    "title": "Huddinge Game Plan",
+    "summary": "Huddinge is 7–2 across nine distinct protocols from Sep 20 to Nov 29, scoring 639 points (71.0 per game) and allowing 551 (61.2). They beat Tumba 75–58 most recently, opening a 47–25 halftime lead. Their scoring is spread across several players, led consistently by Deaven De Freene.",
+    "source": "Nine official Huddinge match protocols, Sep 20–Nov 29, 2026; player roles and availability may change.",
+    "players": [
+      {
+        "name": "#8 Deaven De Freene (earlier #18)",
+        "stat": "134 points in 9 games · 14.9 per game · 22 vs Tumba",
+        "note": "Scored in double figures in seven of nine reports. Identify him by name and current jersey; stay connected and contest without fouling."
+      },
+      {
+        "name": "#23 Matin Haso",
+        "stat": "105 points in 9 games · 21 vs Hybrid",
+        "note": "A regular scorer who can lead the offense. Call out his matchup early and communicate help and recovery."
+      },
+      {
+        "name": "#33 Helge Olsson Drebold · check availability",
+        "stat": "17 vs Tyresö · 20 vs Skuru · 18 vs Hybrid",
+        "note": "Produced 63 points in four appearances, but does not appear on the three most recent reports. Check whether he dresses before assigning the matchup."
+      },
+      {
+        "name": "#10 Mohamed Madani · check availability",
+        "stat": "12 vs DISK · 13 vs Hephata · 19 vs Duga",
+        "note": "Made three threes against DISK and three against Duga. He is absent from the last two reports; locate him on the perimeter if he plays."
+      },
+      {
+        "name": "#9 Patrik Jaunzems",
+        "stat": "10 vs Hephata · 11 vs Hybrid · 17 vs Duga",
+        "note": "Another scorer with perimeter makes; he scored 8 and hit two threes in the latest Tumba game. Close out under control."
+      },
+      {
+        "name": "#4 Alexis Vicencio Silva and #6 Petter Tistad",
+        "stat": "16 vs Nynäshamn (#4) · 13 vs Tumba (#6)",
+        "note": "Recent contributions show Huddinge can get scoring from several players. Keep the weak side engaged rather than helping off shooters without communication."
+      }
+    ],
+    "plan": [
+      "Start ready: Huddinge led Hybrid 30–14 after Q1 and Tumba 47–25 at halftime. Match their energy from the opening possession.",
+      "Find De Freene (#8 in the most recent sheets) and Haso (#23); communicate switches and recover to the perimeter when help arrives.",
+      "Protect the paint: the nine protocols record 226 made two-pointers, 36 threes and 79 free throws. Those are made baskets only, not shooting percentages or shot locations.",
+      "On offense, value possession, move the ball and attack clear advantages. Huddinge conceded 81 to Duga and 78 to Skuru, but the sheets do not establish why.",
+      "Finish each quarter: Huddinge won Q4 27–19 at Skuru, while Tumba won the latest Q4 24–12 after trailing by 29 entering it. Stay organized for the full game."
+    ]
   }
 ]
