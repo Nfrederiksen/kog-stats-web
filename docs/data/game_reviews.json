@@ -217,5 +217,45 @@
       "Stay disciplined: KOG recorded 12 team fouls to Nynäshamn’s 8.",
       "This is a scorebook-based debrief. The protocol records made baskets, free throws, fouls and event order, but not misses, rebounds, turnovers, attempts or minutes."
     ]
+  },
+  {
+    "seasonKey": "26-27",
+    "matchId": 32726852,
+    "title": "KOG Coach Debrief",
+    "summary": "KOG lost 55–63 to Huddinge after leading 36–35 at halftime. A 2–17 third quarter turned the game, and despite winning Q4 17–11, KOG could not close the gap.",
+    "source": "Official match protocol: Kungsholmen OG 55–63 KFUM Huddinge, 6 December 2026.",
+    "highlights": [
+      {
+        "title": "Third-quarter collapse",
+        "stat": "Q3: KOG 2 · Huddinge 17",
+        "note": "KOG went from one ahead at halftime to 14 behind entering the fourth. Two points in a full quarter is the clearest offensive problem in the scorebook; the sheet does not show misses or turnovers, so it cannot explain the cause."
+      },
+      {
+        "title": "Fouls and free throws swung the score",
+        "stat": "Team fouls: KOG 25 · Huddinge 11; made free throws: KOG 1 · Huddinge 23",
+        "note": "Huddinge scored 22 more points at the line. KOG must defend without reaching and communicate earlier, particularly after the break. The sheet does not record free-throw attempts or identify which fouls led to each attempt."
+      },
+      {
+        "title": "Jaunzems did too much damage",
+        "stat": "#9 Patrik Jaunzems 26 points · 13 made free throws",
+        "note": "Huddinge’s leading scorer supplied 26 of 63 points. Make the matchup a team priority: identify him early and use disciplined help without sending him to the line."
+      },
+      {
+        "title": "Fought back in the fourth",
+        "stat": "Q4: KOG 17 · Huddinge 11",
+        "note": "KOG won the last period, but the third-quarter deficit was too large. Bring that urgency immediately after halftime."
+      },
+      {
+        "title": "Perimeter scoring kept KOG in touch",
+        "stat": "KOG 8 made threes · Huddinge 4",
+        "note": "Fares hit three; Chuma and Randall hit two each, and Hassan hit one. The protocol records makes, not attempts or shooting percentages."
+      }
+    ],
+    "takeaways": [
+      "Prepare a clear opening action after halftime and look for a reliable first basket; KOG managed only two third-quarter points.",
+      "Defend with active feet and vertical contests, and reduce unnecessary fouls. Huddinge made 23 free throws to KOG’s one.",
+      "Identify the opposing leading scorer early and communicate help while maintaining discipline.",
+      "This is a scorebook-based debrief: the protocol does not record attempts, rebounds, turnovers, minutes or game-clock times."
+    ]
   }
 ]

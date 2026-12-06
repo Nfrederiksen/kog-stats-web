@@ -2,34 +2,34 @@
   {
     "name": "Anton Jensen Wennberg",
     "number": "27",
-    "gamesPlayed": 5,
-    "freeThrowsMade": 6,
-    "fieldGoalsMade": 17,
+    "gamesPlayed": 6,
+    "freeThrowsMade": 7,
+    "fieldGoalsMade": 18,
     "threePointsMade": 0,
-    "foulsMade": 11,
-    "totalPoints": 40,
-    "pointsPerGame": 8.0
+    "foulsMade": 16,
+    "totalPoints": 43,
+    "pointsPerGame": 7.2
   },
   {
     "name": "Axel Forsberg",
     "number": "13",
-    "gamesPlayed": 4,
+    "gamesPlayed": 5,
     "freeThrowsMade": 0,
-    "fieldGoalsMade": 8,
+    "fieldGoalsMade": 11,
     "threePointsMade": 4,
     "foulsMade": 3,
-    "totalPoints": 20,
-    "pointsPerGame": 5.0
+    "totalPoints": 26,
+    "pointsPerGame": 5.2
   },
   {
     "name": "Benjamin Nord Paskin",
     "number": "55",
-    "gamesPlayed": 2,
+    "gamesPlayed": 3,
     "freeThrowsMade": 0,
-    "fieldGoalsMade": 6,
+    "fieldGoalsMade": 9,
     "threePointsMade": 0,
-    "foulsMade": 1,
-    "totalPoints": 12,
+    "foulsMade": 4,
+    "totalPoints": 18,
     "pointsPerGame": 6.0
   },
   {
@@ -46,46 +46,46 @@
   {
     "name": "Chuma Mc Phoy Odenyo",
     "number": "99",
-    "gamesPlayed": 6,
+    "gamesPlayed": 7,
     "freeThrowsMade": 1,
-    "fieldGoalsMade": 6,
-    "threePointsMade": 1,
-    "foulsMade": 15,
-    "totalPoints": 14,
-    "pointsPerGame": 2.3
+    "fieldGoalsMade": 10,
+    "threePointsMade": 3,
+    "foulsMade": 19,
+    "totalPoints": 24,
+    "pointsPerGame": 3.4
   },
   {
     "name": "Fares Cherif",
     "number": "5",
-    "gamesPlayed": 4,
+    "gamesPlayed": 5,
     "freeThrowsMade": 4,
-    "fieldGoalsMade": 14,
-    "threePointsMade": 7,
-    "foulsMade": 11,
-    "totalPoints": 39,
-    "pointsPerGame": 9.8
+    "fieldGoalsMade": 17,
+    "threePointsMade": 10,
+    "foulsMade": 14,
+    "totalPoints": 48,
+    "pointsPerGame": 9.6
   },
   {
     "name": "Hassan Drammeh",
     "number": "20",
-    "gamesPlayed": 4,
+    "gamesPlayed": 5,
     "freeThrowsMade": 2,
-    "fieldGoalsMade": 6,
-    "threePointsMade": 1,
+    "fieldGoalsMade": 7,
+    "threePointsMade": 2,
     "foulsMade": 2,
-    "totalPoints": 15,
-    "pointsPerGame": 3.8
+    "totalPoints": 18,
+    "pointsPerGame": 3.6
   },
   {
     "name": "Hawsoon Jobe",
     "number": "12",
-    "gamesPlayed": 5,
+    "gamesPlayed": 6,
     "freeThrowsMade": 5,
-    "fieldGoalsMade": 28,
+    "fieldGoalsMade": 31,
     "threePointsMade": 10,
-    "foulsMade": 12,
-    "totalPoints": 71,
-    "pointsPerGame": 14.2
+    "foulsMade": 17,
+    "totalPoints": 77,
+    "pointsPerGame": 12.8
   },
   {
     "name": "Joakim Walles",
@@ -112,24 +112,24 @@
   {
     "name": "Luka Rosko",
     "number": "4",
-    "gamesPlayed": 3,
+    "gamesPlayed": 4,
     "freeThrowsMade": 0,
     "fieldGoalsMade": 5,
     "threePointsMade": 0,
-    "foulsMade": 2,
+    "foulsMade": 3,
     "totalPoints": 10,
-    "pointsPerGame": 3.3
+    "pointsPerGame": 2.5
   },
   {
     "name": "Markus Nyblom",
     "number": "16",
-    "gamesPlayed": 1,
+    "gamesPlayed": 2,
     "freeThrowsMade": 0,
-    "fieldGoalsMade": 6,
+    "fieldGoalsMade": 8,
     "threePointsMade": 0,
     "foulsMade": 0,
-    "totalPoints": 12,
-    "pointsPerGame": 12.0
+    "totalPoints": 16,
+    "pointsPerGame": 8.0
   },
   {
     "name": "Max Landgren",
@@ -156,13 +156,13 @@
   {
     "name": "Randall Brar Kalala",
     "number": "9",
-    "gamesPlayed": 4,
+    "gamesPlayed": 5,
     "freeThrowsMade": 5,
-    "fieldGoalsMade": 18,
-    "threePointsMade": 3,
-    "foulsMade": 6,
-    "totalPoints": 44,
-    "pointsPerGame": 11.0
+    "fieldGoalsMade": 21,
+    "threePointsMade": 5,
+    "foulsMade": 10,
+    "totalPoints": 52,
+    "pointsPerGame": 10.4
   },
   {
     "name": "Rudolfs Dzelzkalejs",

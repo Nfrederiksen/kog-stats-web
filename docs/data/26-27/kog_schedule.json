@@ -102,14 +102,14 @@
     "location": "Konradsbergshallen",
     "dateLabel": "Sun 6.Dec 17:15",
     "tipoff": "2026-12-06T17:15:00+01:00",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "upcoming",
-    "kogScore": null,
-    "opponentScore": null,
-    "pointDiff": null,
-    "result": null,
-    "hasStats": false
+    "homeScore": 55,
+    "awayScore": 63,
+    "status": "played",
+    "kogScore": 55,
+    "opponentScore": 63,
+    "pointDiff": -8,
+    "result": "loss",
+    "hasStats": true
   },
   {
     "matchId": 32726857,
