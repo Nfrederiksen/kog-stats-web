@@ -118,14 +118,14 @@
     "location": "Forellhallen",
     "dateLabel": "Sun 13.Dec 18:15",
     "tipoff": "2026-12-13T18:15:00+01:00",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "upcoming",
-    "kogScore": null,
-    "opponentScore": null,
-    "pointDiff": null,
-    "result": null,
-    "hasStats": false
+    "homeScore": 54,
+    "awayScore": 52,
+    "status": "played",
+    "kogScore": 52,
+    "opponentScore": 54,
+    "pointDiff": -2,
+    "result": "loss",
+    "hasStats": true
   },
   {
     "matchId": 32726862,

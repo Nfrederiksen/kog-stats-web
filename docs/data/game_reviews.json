@@ -257,5 +257,45 @@
       "Identify the opposing leading scorer early and communicate help while maintaining discipline.",
       "This is a scorebook-based debrief: the protocol does not record attempts, rebounds, turnovers, minutes or game-clock times."
     ]
+  },
+  {
+    "seasonKey": "26-27",
+    "matchId": 32726857,
+    "title": "KOG Coach Debrief",
+    "summary": "KOG lost 52–54 away to Tyresö in a game that was tied 52–52 late in the recorded sequence. KOG led at halftime, but Tyresö moved ahead in the third quarter.",
+    "source": "Official match protocol: Tyresö Basket 54–52 Kungsholmen OG, 13 December 2026. The printed quarter table and action ledger differ on the timing of one Tyresö two-pointer.",
+    "highlights": [
+      {
+        "title": "A strong second quarter",
+        "stat": "Q2: KOG 21 · Tyresö 9 (printed table)",
+        "note": "KOG responded to an 11–16 first quarter with 21 points. The printed table shows a 32–25 halftime lead; the action ledger places one Tyresö two-pointer before the break, showing 32–27. Both sources agree on the final."
+      },
+      {
+        "title": "Third quarter shifted the game",
+        "stat": "Printed Q3: KOG 8 · Tyresö 16; ledger: KOG 8 · Tyresö 14",
+        "note": "KOG scored eight in the third quarter and entered Q4 down 40–41. Prepare a reliable first action after halftime and maintain offensive focus. The score sheet does not show misses or turnovers."
+      },
+      {
+        "title": "Weining hurt KOG from inside and out",
+        "stat": "Texas Weining 23 points · 6 made twos · 3 made threes",
+        "note": "He scored 23 of Tyresö’s 54. Locate him early and make help and recovery clear so he cannot score comfortably inside or beyond the arc."
+      },
+      {
+        "title": "Hawsoon and Markus carried the scoring",
+        "stat": "Hawsoon Jobe 17 · Markus Nyblom 12",
+        "note": "They supplied 29 of KOG’s 52 points. Keep creating chances for them while involving the rest of the group."
+      },
+      {
+        "title": "Level late, then two free throws decided it",
+        "stat": "52–52 in the recorded sequence · final 52–54",
+        "note": "Hawsoon tied the score with a three in the ledger; Tyresö then made two free throws. The protocol records event order, not game-clock times."
+      }
+    ],
+    "takeaways": [
+      "Rehearse the opening possessions after halftime; KOG scored eight points in the third quarter after 21 in the second.",
+      "Make the leading scorer a shared defensive responsibility: Weining produced 23 points including three threes.",
+      "Practice late-game defense and free-throw situations; the recorded sequence ended with two Tyresö free throws after 52–52.",
+      "The printed quarter table differs from the event ledger by one Tyresö basket across Q2/Q3. The protocol does not record attempts, rebounds, turnovers, minutes or clock times."
+    ]
   }
 ]
