@@ -9,7 +9,7 @@ function jerseyNumber(number,kog,back=false){
 }
 let courtSerial=0
 const rearDuration=2350
-// Time the apex to the wrist snap. The rear sheet continues another 94 px
+// Time the apex to the wrist snap. Both sheets continue another 94 px
 // below the normal crop, so the shorts can rise without exposing a cut edge.
 const jumpHeight=90
 function jumpOffset(ms){
@@ -288,14 +288,14 @@ const foulShot=(()=>{
    'M73 824L105 806Q147 811 170 791L184 790Q217 800 244 886L272 1218H49L80 1028L91 994L77 937Q97 877 73 824Z',
    'M69 824L99 805Q141 812 164 791L178 790Q214 799 242 886L270 1218H48L70 1034L80 991L73 936Q95 874 69 824Z'
   ],[
-   'M0 849L105 814Q148 816 163 849L197 960L150 958L150 922Q170 889 152 859Q121 806 90 856Q74 880 87 910L94 996L98 1015Q129 1026 163 1021L207 1150H0Z',
-   'M0 854L91 814Q118 818 136 820L151 828Q92 830 101 905Q111 950 176 928L185 935L178 1041L227 1150H0Z',
-   'M0 842L89 804Q115 807 137 800L148 801Q102 827 126 882Q137 932 193 863L212 864L226 1150H0Z',
-   'M55 846Q62 806 90 796L136 790Q112 815 123 859Q135 903 168 894Q191 889 196 845L218 847L228 1150H0V882Z',
-   'M0 852L91 801L125 792Q99 835 119 871Q145 904 177 894L199 852L223 1150H0Z',
-   'M48 846L71 811L122 795Q101 842 128 881Q159 916 185 876L196 852L204 1020L193 1039L206 1063L227 1150H0L44 898Z',
-   'M76 807L112 792L128 791Q117 847 147 884Q181 908 207 867L235 1150H63L70 1040L70 1010L76 979Q33 905 76 807Z',
-   'M77 808L111 793L133 791Q120 849 149 881Q177 911 207 873L236 1150H69L74 1040L72 1013L78 973Q38 896 77 808Z'
+   'M0 849L105 814Q148 816 163 849L197 960L150 958L150 922Q170 889 152 859Q121 806 90 856Q74 880 87 910L94 996L98 1015Q129 1026 163 1021L207 1150L238 1218H0Z',
+   'M0 854L91 814Q118 818 136 820L151 828Q92 830 101 905Q111 950 176 928L185 935L178 1041L227 1150L260 1218H0Z',
+   'M0 842L89 804Q115 807 137 800L148 801Q102 827 126 882Q137 932 193 863L212 864L226 1150L254 1218H0Z',
+   'M55 846Q62 806 90 796L136 790Q112 815 123 859Q135 903 168 894Q191 889 196 845L218 847L228 1150L263 1218H0V882Z',
+   'M0 852L91 801L125 792Q99 835 119 871Q145 904 177 894L199 852L223 1150L251 1218H0Z',
+   'M48 846L71 811L122 795Q101 842 128 881Q159 916 185 876L196 852L204 1020L193 1039L206 1063L227 1150L255 1218H0L44 898Z',
+   'M76 807L112 792L128 791Q117 847 147 884Q181 908 207 867L235 1150L260 1218H63L70 1040L70 1010L76 979Q33 905 76 807Z',
+   'M77 808L111 793L133 791Q120 849 149 881Q177 911 207 873L236 1150L261 1218H69L74 1040L72 1013L78 973Q38 896 77 808Z'
   ]
  ]
  const panels=[
@@ -309,14 +309,14 @@ const foulShot=(()=>{
    'M234 874L254 890L246 1030H223ZM224 1049H246L262 1140H238ZM72 928L102 985L94 1043L73 1041ZM72 1057H105L92 1140H62Z',
    'M231 870L249 883L246 1030H219ZM219 1049H245L260 1140H236ZM66 926L98 986L92 1045L69 1042ZM69 1058H105L92 1140H58Z'
   ],[
-   'M78 925L119 923L111 1056L62 1046ZM60 1065L112 1072L133 1140L76 1140Z',
-   'M111 913Q128 935 158 926Q141 988 136 1053L89 1048Q97 980 111 913ZM87 1066L132 1070L150 1140H103Z',
-   'M138 897Q154 912 180 890L168 1038L123 1036ZM121 1054H165L178 1140L126 1140Z',
-   'M140 880Q162 903 186 878L180 1031L135 1028ZM131 1048H175L190 1140H142Z',
-   'M132 887Q159 904 176 885L175 1034L126 1032ZM124 1050H168L184 1140H135Z',
-   'M134 889Q159 907 176 887L179 1036L130 1035ZM129 1053H172L185 1140H137Z',
-   'M153 882Q179 904 197 881L202 1037L157 1038ZM154 1053H197L208 1140H162Z',
-   'M155 882Q180 904 199 881L206 1035L159 1037ZM158 1052H199L215 1140H165Z'
+   'M78 925L119 923L111 1056L62 1046ZM60 1065L112 1072L163 1218H100Z',
+   'M111 913Q128 935 158 926Q141 988 136 1053L89 1048Q97 980 111 913ZM87 1066L132 1070L180 1218H129Z',
+   'M138 897Q154 912 180 890L168 1038L123 1036ZM121 1054H165L196 1218H146Z',
+   'M140 880Q162 903 186 878L180 1031L135 1028ZM131 1048H175L210 1218H161Z',
+   'M132 887Q159 904 176 885L175 1034L126 1032ZM124 1050H168L203 1218H154Z',
+   'M134 889Q159 907 176 887L179 1036L130 1035ZM129 1053H172L204 1218H155Z',
+   'M153 882Q179 904 197 881L202 1037L157 1038ZM154 1053H197L223 1218H180Z',
+   'M155 882Q180 904 199 881L206 1035L159 1037ZM158 1052H199L232 1218H182Z'
   ]
  ]
  const threeSources=['ui/63848.jpg','ui/63849.jpg'].map(src=>{const img=new Image();img.src=src;return img})
@@ -349,14 +349,14 @@ const foulShot=(()=>{
   g.restore()
  }
  function jumper(angle,n,kog,kit){
-  const height=kog?H+jumpHeight:H
+  const height=H+jumpHeight
   const c=canvas(W,height),g=ctx(c)
   // 2720x1530. Exclude the vertical grid lines and keep the airborne ball.
   g.drawImage(threeSources[angle],n*W+8,cropTop,W-16,height,8,0,W-16,height)
   keyGreen(g)
   if(kog){graphite(g,n);return c}
-  const tinted=canvas(W,H),t=ctx(tinted)
-  const data=g.getImageData(0,0,W,H),p=data.data
+  const tinted=canvas(W,height),t=ctx(tinted)
+  const data=g.getImageData(0,0,W,height),p=data.data
   for(let i=0;i<p.length;i+=4){
    if(!p[i+3])continue
    const l=p[i+1]
@@ -378,7 +378,7 @@ const foulShot=(()=>{
   g.strokeStyle='#32122a';g.lineWidth=1.6;g.stroke(cut)
   g.restore()
   // Keep the outside ink line where a white panel meets the silhouette.
-  const final=g.getImageData(0,0,W,H),out=final.data
+  const final=g.getImageData(0,0,W,height),out=final.data
   for(let i=4*W*(870-cropTop);i<out.length;i+=4){
    if(!out[i+3]||out[i+1]<130)continue
    if(out[i-5]===0||out[i+11]===0){
@@ -434,14 +434,20 @@ const foulShot=(()=>{
  document.body.append(preview)
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const starts=[0,290,435,550,645,730,885,1060]
- function paintFrame(node,set,n,offset=0){
-  if(node.dataset.frame===String(n)&&node.dataset.offset===String(offset))return
+ function paintFrame(node,set,n,offset=0,flight=null){
+  if(flight===null&&node.dataset.frame===String(n)&&node.dataset.offset===String(offset))return
   const g=node.getContext('2d')
-  g.clearRect(0,0,400,H)
-  // The card's SVG takes over once the ball leaves the hands.
-  const top=n===5&&node.closest('.shot-scene:not(.three-scene),.rear-view')?150:0
+  const headroom=node.height-H
+  g.clearRect(0,0,node.width,node.height)
+  // Frame 5 has a detached ball above the wrist. On profile threes it
+  // keeps rising independently of the shooter and the separate SVG hoop.
+  const top=n===5&&node.closest('.shot-scene')?150:0
+  if(flight!==null){
+   const rise=3.1*flight-.002*flight*flight
+   g.drawImage(set[n],0,0,400,top,.88*flight,headroom-jumpHeight+48-rise,400,top)
+  }
   const height=set[n].height-top
-  g.drawImage(set[n],0,top,400,height,0,top+offset,400,height)
+  g.drawImage(set[n],0,top,400,height,0,headroom+top+offset,400,height)
   node.dataset.offset=offset
   node.dataset.frame=n
  }
@@ -449,13 +455,23 @@ const foulShot=(()=>{
  function screen(node,set,visit){
   const scene=node.closest('.shot-scene'),three=scene.classList.contains('three-scene')
   const rear=scene.classList.contains('rear-view')
+  const profile=three&&!rear
+  if(profile){
+   // Extend the flight area above and to the right in the 770×765 scene.
+   // The shooter stays anchored at the lower left at the original scale.
+   node.width=540
+   node.height=H+500
+   node.style.width=(100*node.width/770)+'%'
+   node.style.height=(100*node.height/H)+'%'
+  }
   const duration=rear?rearDuration:1410
   const hoop=rear?rearBasket(scene,set):three?threeBasket(scene):swish(scene)
   let id,last
   function draw(){
    const ms=visit.still?duration:visit.elapsed
    const n=visit.still&&!three?5:starts.findLastIndex(t=>ms>=t)
-   paintFrame(node,set,n,rear?Math.round(jumpOffset(ms)):0)
+   const flight=profile&&n===5?ms-starts[5]:null
+   paintFrame(node,set,n,three?Math.round(jumpOffset(ms)):0,flight)
    hoop.seek(visit.still&&rear?rimTime:visit.still&&!three?303:ms-starts[5])
   }
   function stop(){
