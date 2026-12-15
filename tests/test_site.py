@@ -105,3 +105,94 @@ class GameCentreTests(unittest.TestCase):
         recap = page.split('id="g0"')[1].split("</section>")[0]
         self.assertIn("First scout", recap)
         self.assertNotIn("Return scout", recap)
+
+    def test_archive_has_its_own_games_colors_and_emp_timeline(self):
+        self.save(
+            "seasons",
+            [
+                {"key": "30-31", "label": "2030-31"},
+                {
+                    "key": "29-30",
+                    "label": "2029-30",
+                    "record": "1W-0L",
+                    "gamesPlayed": 1,
+                    "gamesScheduled": 1,
+                },
+            ],
+        )
+        (self.data / "29-30/playbyplay").mkdir(parents=True)
+        game = dict(
+            self.fixture,
+            matchId=800,
+            homeOrAway="away",
+            opponent="Past team",
+            tipoff="2029-12-01T18:00:00+01:00",
+            status="played",
+            kogScore=3,
+            opponentScore=2,
+            result="win",
+            pointDiff=1,
+        )
+        self.save("29-30/kog_schedule", [game])
+        self.save(
+            "29-30/playbyplay/game_800",
+            dict(
+                game,
+                timeline=[
+                    {"kind": "period"},
+                    {
+                        "period": 1,
+                        "kind": "score",
+                        "side": "Opponent",
+                        "player": "One",
+                        "playerNumber": "8",
+                        "score": "0-1",
+                        "rawType": 106,
+                    },
+                    {
+                        "period": 2,
+                        "kind": "score",
+                        "side": "Opponent",
+                        "player": "Two",
+                        "playerNumber": "8",
+                        "score": "0-2",
+                        "rawType": 106,
+                    },
+                    {
+                        "period": 3,
+                        "kind": "foul",
+                        "side": "Opponent",
+                        "player": "Three",
+                        "playerNumber": "",
+                        "score": "0-2",
+                        "rawType": 111,
+                    },
+                    {
+                        "period": 4,
+                        "kind": "score",
+                        "side": "KOG",
+                        "player": "Shooter",
+                        "playerNumber": "00",
+                        "score": "3-2",
+                        "rawType": 103,
+                    },
+                ],
+            ),
+        )
+        home = self.render([self.fixture])
+        archive = (self.root / "docs/season-29-30.html").read_text()
+        self.assertIn('href="season-29-30.html"', home)
+        self.assertNotIn("Past team", home)
+        self.assertIn('data-season="29-30" aria-current="page"', archive)
+        self.assertIn('href="legacy.html#season=29-30"', archive)
+        self.assertIn("docs/data/29-30/opponent_colors.json", archive)
+        self.assertIn("2029–30 Wrapped", archive)
+        self.assertIn('href="#played" data-tab="games"', archive)
+        log = json.JSONDecoder().raw_decode(archive.split("const DATA=")[1])[0]["logs"][
+            0
+        ]
+        self.assertEqual(log["events"][-1], [4, "2-3", "00", "KOG", "3p"])
+        self.assertEqual(
+            set(log["rosters"]["Opponent"].values()), {"One", "Two", "Three"}
+        )
+        self.assertEqual(len({event[2] for event in log["events"][:3]}), 3)

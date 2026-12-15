@@ -1,8 +1,25 @@
-if(location.hash.startsWith('#season='))location.replace('legacy.html'+location.hash)
+// Old shared season links should open the matching game centre.
+function routeSeason(){
+ const season=new URLSearchParams(location.hash.slice(1)).get('season')
+ if (!season) return false
+ const page=Array.from(document.querySelectorAll('.season-tabs a')).find(a=>a.dataset.season===season)
+ if (!page) return false
+ location.replace(page.href)
+ return true
+}
+document.addEventListener('change',event=>{
+ const select=event.target
+ if (!select.matches('.season-select')) return
+ const url=select.value
+ // Keep the original label intact when returning via the browser Back button.
+ select.value=select.querySelector('[selected]').value
+ location.assign(url)
+})
 function show(){
+ if(routeSeason()) return
  const el=document.getElementById(location.hash.slice(1))?.closest('section') || document.querySelector('#home')
  document.querySelectorAll('section').forEach(e=>e.classList.toggle('on',e===el))
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+el.dataset.tab))
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.tab===el.dataset.tab))
  const panel=el.querySelector('.flow')
  if(panel && !panel.children.length)renderPlays(panel)
  el.querySelector('.stat-scroll')?.scrollTo(0,0)

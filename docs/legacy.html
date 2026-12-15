@@ -2114,7 +2114,7 @@
       <button type="button" class="season-info-btn" id="seasonInfoBtn" title="Season comparison">i</button>
       <p class="build-version" id="buildVersion" hidden></p>
       <header></header>
-      <a href="./" style="display:block;width:fit-content;margin:6px auto 16px;padding:10px 18px;font:700 14px Arial,sans-serif;color:#e5d7ff;background:#38265d;border-radius:22px;text-decoration:none">← Back to the new site</a>
+      <a id="gameCentreLink" href="./" style="display:block;width:fit-content;margin:6px auto 16px;padding:10px 18px;font:700 14px Arial,sans-serif;color:#e5d7ff;background:#38265d;border-radius:22px;text-decoration:none">← Back to the new site</a>
 
       <div class="season-selector" id="seasonSelector"></div>
       <div class="incomplete-data-banner" id="incompleteDataBanner"></div>
@@ -4078,6 +4078,8 @@
 
       function loadSeasonData(seasonKey) {
         currentSeason = seasonKey;
+        document.getElementById("gameCentreLink").href = seasonKey === seasonsManifest[0]?.key
+          ? "./" : `season-${seasonKey}.html`;
         applySeasonTheme(seasonKey);
 
         const seasonInfo = seasonsManifest.find((s) => s.key === seasonKey);

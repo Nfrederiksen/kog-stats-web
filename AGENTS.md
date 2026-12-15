@@ -18,7 +18,7 @@ commit.
 Read [GAME_DAY.md](GAME_DAY.md) and [DATA.md](DATA.md) for the actual workflow and source files. [ROADMAP.md](ROADMAP.md) separates planned automation from commands that work today. Keep these documents current.
 
 - Preserve the approved V20 mobile design, timeline illustrations, player emoji summaries, schedule, season records, heatmap and Wrapped archive. Keep the Legacy switch available until the owner asks to retire it.
-- Edit `site/render.py` and its templates, and `docs/ui/` for the browser code, styles and sprite assets. The original site lives in `docs/legacy.html`. The builder generates `docs/index.html`. Rebuild and commit the page after data or template changes.
+- Edit `site/render.py` and its templates, and `docs/ui/` for the browser code, styles and sprite assets. The original site lives in `docs/legacy.html`. The builder generates `docs/index.html` for the latest season and `docs/season-<key>.html` for earlier seasons. Rebuild and commit every affected page. Keep the two designs on the same season when switching between them. Preserve published season colors when updating games.
 - Read the current season and schedule every time. Never hard-code the latest result, next game or season totals. Derive numerical displays from validated game data. Coach and scouting content must remain optional.
 - Keep opponent colors in the season file. Default to red with white trim. White and light jerseys get black trim and numbers. Preserve KOG branding, front underscores for single digits, and plain back numbers.
 - Treat manual ledgers as source files. For now cumulative PDF player overrides still require explicit updates. Do not treat the planned PDF import command as available.

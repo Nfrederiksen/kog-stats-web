@@ -4,7 +4,7 @@ Use the current checkout of main. Read the latest season in `docs/data/seasons.j
 
 ## Once per season
 
-Open **Team → Jersey colors**. Tap a swatch to change the opponent’s primary color. The change previews immediately on that browser and carries through every game against that opponent. **Reset preview** goes back to published colors. New opponents start red with white panels. White and light colors use black panels, trim and numbers.
+Choose the season on Home, then open **Team → Jersey colors**. Tap a swatch to change the opponent’s primary color. The change previews immediately on that browser and carries through every game against that opponent. **Reset preview** goes back to published colors. New opponents start red with white panels. White and light colors use black panels, trim and numbers.
 
 To share changes, expand **Publish for everyone**, select **Copy colors**, then **Edit on GitHub**. Sign in with repository write access. Replace the whole JSON file with the copied text, review and commit to main. Alternatively paste into `docs/data/26-27/opponent_colors.json` in your checkout and publish normally. Check in a fresh browser after deployment. A visitor can only change their own preview.
 
@@ -40,4 +40,4 @@ python3 -m http.server 8000 --directory docs --bind 127.0.0.1
 
 Check the [local site](http://127.0.0.1:8000/). Verify the next fixture, score order, both team totals, player totals, last play, season records and Legacy link. Stop the server with Ctrl+C.
 
-Stage only the relevant source files and rebuilt outputs including `docs/index.html`. Review the staged diff, commit and push to main. Check **Actions → Update Stats**, then the Pages deployment for the newest commit. Check [Home](https://nfrederiksen.github.io/kog-stats-web/) and [Legacy](https://nfrederiksen.github.io/kog-stats-web/legacy.html) after deployment.
+Stage only the relevant source files and rebuilt outputs including `docs/index.html` and any changed `docs/season-*.html` pages. Review the staged diff, commit and push to main. Check **Actions → Update Stats**, then the Pages deployment for the newest commit. Check [Home](https://nfrederiksen.github.io/kog-stats-web/) and [Legacy](https://nfrederiksen.github.io/kog-stats-web/legacy.html) after deployment.

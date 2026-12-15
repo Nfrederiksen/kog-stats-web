@@ -28,6 +28,6 @@ The diff is KOG minus opponent for made twos, threes, free throws, fouls and rec
 
 ## Generated files and new seasons
 
-The builder writes `docs/index.html`, `docs/data/seasons.json`, `kog_links.json`, season `kog_schedule.json`, `kog_players.json`, `last_updated.json` and EMP-derived logs. Manual game ledgers are inputs. The V20 timeline uses the compact PDF ledger format. Earlier EMP seasons remain available through Legacy.
+The builder writes `docs/index.html`, `docs/data/seasons.json`, `kog_links.json`, season `kog_schedule.json`, `kog_players.json`, `last_updated.json` and EMP-derived logs. Manual game ledgers are inputs. The builder also writes `docs/season-<key>.html` for each earlier season. The V20 renderer converts the published EMP timeline to the compact event format in memory, using the processed lineup to include appearances without actions. EMP scores are KOG-first, while manual ledgers store home–away. The original source files stay intact. The four games without logs in 2023–24 keep their finals. That season’s player totals sum to 991 and the team scored 984. Preserve the discrepancy until the source can be checked.
 
 Add the new season first in `SEASONS` in `scripts/build_stats.py` with its correct KOG team ID, create the schedule CSV, and create `docs/data/<season>/opponent_colors.json` containing `{}`. Add manual files or EMP sources as needed. Check an empty season before importing the first game. Preserve previous seasons and their colors.

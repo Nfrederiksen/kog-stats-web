@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw data/processed docs/data docs/index.html
+          git add data/raw data/processed docs/data docs/index.html docs/season-*.html
           if git diff --cached --quiet; then
             echo "changes=false" >> "$GITHUB_OUTPUT"
           else

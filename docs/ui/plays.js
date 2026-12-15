@@ -1,3 +1,8 @@
+// Legacy feeds sometimes omit a number or list two players wearing it.
+// The internal suffix only disambiguates the player in filters and box scores.
+const shirtNumber = key => String(key).split(':')[0]
+const shirtLabel = key => shirtNumber(key) ? '#'+shirtNumber(key)+' ' : ''
+const periodLabel = q => q<=4 ? 'Q'+q : 'OT'+(q-4)
 function jerseyNumber(number,kog,back=false){
  const text=String(number)
  return kog&&!back&&/^[0-9]$/.test(text)?'_'+text:text
@@ -384,7 +389,7 @@ const foulShot=(()=>{
   return c
  }
  function threeFrames(e,kog,kit){
-  const angle=e.threeAngle,art=print(e.n,kog,true,kit)
+  const angle=e.threeAngle,art=print(shirtNumber(e.n),kog,true,kit)
   return backs[angle].map((quad,n)=>{
    const sprite=jumper(angle,n,kog,kit)
    const c=canvas(400,sprite.height),g=ctx(c)
@@ -397,7 +402,7 @@ const foulShot=(()=>{
   const kog=e.side==='KOG',kit=jerseyColors.palette(e.opponent)
   const key=[e.side,e.n,e.threeAngle,kog?'':kit.color].join('/')
   if(kits.has(key))return kits.get(key)
-  const art=e.points===3?null:print(e.n,kog,false,kit)
+  const art=e.points===3?null:print(shirtNumber(e.n),kog,false,kit)
   const set=e.points===3?threeFrames(e,kog,kit):layers.map(([body,arms],n)=>{
    const c=canvas(400,H),g=ctx(c)
    g.drawImage(kog?body:guestKit(body,n,kit),25,0)
@@ -478,7 +483,7 @@ const foulShot=(()=>{
   pauseAll()
   preview.className=e.side==='KOG'?'us':'them'
   const play=e.points===3?'Three-pointer':'Free throw'
-  preview.innerHTML=`<div class="row"><div><small class="cap a">${e.team} · ${play}</small><h2 id="shot-title">#${e.n} ${e.name}</h2></div><button class="dismiss">Close</button></div>
+  preview.innerHTML=`<div class="row"><div><small class="cap a">${e.team} · ${play}</small><h2 id="shot-title">${shirtLabel(e.n)}${e.name}</h2></div><button class="dismiss">Close</button></div>
    <div class="studio"><canvas width="400" height="765" aria-label="${play} by ${e.name}"></canvas></div>
    <div class="steps">${starts.map((_,i)=>`<button aria-label="Frame ${i+1}">${i+1}</button>`).join('')}</div>
    <small>Tap a frame to inspect it. Move to another play and back to replay the shot.</small>`
@@ -541,7 +546,7 @@ const foulShot=(()=>{
 })()
 const actions={
  '2p':['🏀','Two-pointer',2],'3p':['🎯','Three-pointer',3],'Mål':['🎫','Free throw',1],
- P:['🥊','Personal foul'],T:['🥊','Technical foul'],DI:['🥊','Disqualifying foul'],FL:['🥊','Foul limit'],
+ P:['🥊','Personal foul'],T:['🥊','Technical foul'],U:['🥊','Unsportsmanlike foul'],DI:['🥊','Disqualifying foul'],FL:['🥊','Foul limit'],
  Timeout:['🛑','Timeout'],'#20':['📋','Score sheet entry #12 / #20']
 }
 const opponent=g=>g.opponent.replace('KFUM ','').split(' ')[0]
@@ -572,14 +577,14 @@ function playerCard(id){
  const total=rows=>rows.reduce((s,e)=>s+e.points,0)
  const season=side==='KOG'?DATA.players.findIndex(p=>p.name===name):-1
  const counts=['🏀','🎯','🎫','🥊'].map((emoji,j)=>`<div><b>${emoji} ${plays.filter(e=>e.icon===emoji).length}</b><small>${['Twos','Threes','FT made','Fouls'][j]}</small></div>`).join('')
- dialog.innerHTML=`<div class="row"><small class="cap a">${side==='KOG'?'KOG':opponent(log)} · #${n}</small><button class="dismiss">Close</button></div>
+ dialog.innerHTML=`<div class="row"><small class="cap a">${side==='KOG'?'KOG':opponent(log)}${shirtNumber(n)?' · #'+shirtNumber(n):''}</small><button class="dismiss">Close</button></div>
  <h2 id="player-title">${name}</h2><p>${total(plays)} points · KOG vs ${opponent(log)}</p>
  <div class="personal">${counts}</div>
  ${[...new Set(games[i].map(e=>e.q))].map(q=>{
  const rows=plays.filter(e=>e.q===q)
- return `<div class="strip"><b>Q${q}</b><span>${rows.map(e=>`<span title="${e.label}" aria-label="${e.label}">${e.icon}</span>`).join(' ')||'–'}</span><b>${total(rows)} pts</b></div>`}).join('')}
+ return `<div class="strip"><b>${periodLabel(q)}</b><span>${rows.map(e=>`<span title="${e.label}" aria-label="${e.label}">${e.icon}</span>`).join(' ')||'–'}</span><b>${total(rows)} pts</b></div>`}).join('')}
  <p class="tiny">In play order. A dash means no recorded action.</p>
- <div class="actions"><a href="#play${i}" data-focus="${id}">Player’s plays</a>${season>=0?`<a href="#p${season}">Season profile</a>`:''}</div>`
+ <div class="actions">${plays.length?`<a href="#play${i}" data-focus="${id}">Player’s plays</a>`:''}${season>=0?`<a href="#p${season}">Season profile</a>`:''}</div>`
  dialog.querySelector('.dismiss').onclick=()=>dialog.close()
  dialog.showModal()
  foulShot.sync()
@@ -664,7 +669,7 @@ function playerArt(e,whistle){
    (kog?line('M-40 26L-33 52L-36 60L-33 68L-38 80L-35 88L-39 114M40 26L33 52L36 61L34 68L39 78L36 88L41 113',white,2.2):
     path('M-42 26Q-35 20 -31 14L-26 48L-28 60L-24 69L-28 81L-24 91L-28 115H-39L-35 90L-39 80L-33 69L-37 62L-33 51ZM42 25Q35 19 31 14L26 48L28 60L25 68L30 79L26 90L31 115H42L37 89L40 78L35 68L37 58L33 50Z',seam))+
    line('M-29 -10Q-24 17 -38 28M29 -10Q26 18 38 28M-34 62L-14 74L-29 71M6 79L33 59L20 72M-26 83L9 90M-15 58L2 65',ink,1.5)+net+
-   (rival?'':tr('skewY(4)',kog?`<text x="6.4" y="44" text-anchor="middle" fill="#fff" stroke="${ink}" stroke-width="2.6" paint-order="stroke" font-size="26" font-family="KOGCompactV2,sans-serif" font-weight="400">${jerseyNumber(e.n,kog)}</text>`:`<text x="0" y="44" text-anchor="middle" fill="${seam}" stroke="${guest.darkTrim?white:ink}" stroke-width="2.6" paint-order="stroke" font-size="${ft?35:32}" font-family="Arial,sans-serif" font-weight="1000" font-style="italic">${e.n}</text>`))+
+   (rival?'':tr('skewY(4)',kog?`<text x="6.4" y="44" text-anchor="middle" fill="#fff" stroke="${ink}" stroke-width="2.6" paint-order="stroke" font-size="26" font-family="KOGCompactV2,sans-serif" font-weight="400">${jerseyNumber(shirtNumber(e.n),kog)}</text>`:`<text x="0" y="44" text-anchor="middle" fill="${seam}" stroke="${guest.darkTrim?white:ink}" stroke-width="2.6" paint-order="stroke" font-size="${ft?35:32}" font-family="Arial,sans-serif" font-weight="1000" font-style="italic">${shirtNumber(e.n)}</text>`))+
    tr(`translate(2 -33) rotate(${headTilt})`,
     shape('M-18 -2C-20 -17 -12 -25 0 -25C13 -25 19 -17 19 -4Q20 7 12 20Q8 25 1 24Q-12 20 -16 9Z','#d4ddea')+
     path('M-17 -5Q-16 -18 -6 -21Q-13 -9 -7 4Q-1 16 12 16Q7 24 0 22Q-16 15 -17 -5',edge)+
@@ -1188,14 +1193,14 @@ function renderPlays(panel,focus=''){
   run.end=event.idx
  }
  const best=['KOG','Opponent'].map(team=>runs.filter(r=>r.side===team).sort((a,b)=>b.total-a.total)[0]).filter(Boolean)
- const teamList=['KOG','Opponent'].map(side=>`<optgroup label="${side==='KOG'?'KOG':opp}">`+Object.entries(DATA.logs[index].rosters[side]).filter(([n])=>events.some(e=>e.n===n&&e.side===side)).map(([n,name])=>`<option value="${side},${n}">#${n} ${name}</option>`).join('')+'</optgroup>').join('')
+ const teamList=['KOG','Opponent'].map(side=>`<optgroup label="${side==='KOG'?'KOG':opp}">`+Object.entries(DATA.logs[index].rosters[side]).filter(([n])=>events.some(e=>e.n===n&&e.side===side)).map(([n,name])=>`<option value="${side},${n}">${shirtLabel(n)}${name}</option>`).join('')+'</optgroup>').join('')
  const x3=i=>3+(i+1)*314/events.length
  const svgY=v=>4+(peak-v)*66/(peak-low)
  const base=svgY(0)
  const curve='M3 '+base+events.map(e=>' H'+x3(e.idx)+' V'+svgY(e.diff)).join('')
  const quarterLines=qtr.map(q=>{
   const seq=range(q),start=x3(seq[0].idx-1),end=x3(seq.at(-1).idx)
-  return `<path stroke="#514965" stroke-dasharray="3 4" d="M${end} 0V74"/><text x="${(end+start)/2}" y="90" font-size="12" fill="#c6c3d6" text-anchor="middle">Q${q}</text>`
+  return `<path stroke="#514965" stroke-dasharray="3 4" d="M${end} 0V74"/><text x="${(end+start)/2}" y="90" font-size="12" fill="#c6c3d6" text-anchor="middle">${periodLabel(q)}</text>`
  }).join('')
  const glyphs={
   prev:'M17 5l-8 7 8 7z M6 5v14',next:'M7 5l8 7-8 7z M18 5v14',start:'M7 4L20 12 7 20Z',pause:'M7 5H10V19H7ZM14 5H17V19H14Z'
@@ -1209,7 +1214,7 @@ function renderPlays(panel,focus=''){
  <div class="reel-top"><span class="play-count"></span><span>Swipe through plays</span></div>
  <div class="rail" role="group" aria-label="Game timeline, in play order" tabindex="0"><div class="track"></div></div>
  <div class="transport"><button class="prev" aria-label="Previous play">${icon('prev')}</button><button class="go"></button><button class="next" aria-label="Next play">${icon('next')}</button></div>
- <div class="periods">${[...qtr.map(q=>'Q'+q),'Finish'].map((v,n)=>`<button data-period="${qtr[n]??-1}">${v}</button>`).join('')}</div>
+ <div class="periods">${[...qtr.map(periodLabel),'Finish'].map((v,n)=>`<button data-period="${qtr[n]??-1}">${v}</button>`).join('')}</div>
  <div class="filters"><select aria-label="Filter by player"><option value="">All players</option>${teamList}</select><button aria-pressed="false">Scoring only</button></div>
  <div class="plot">
  <div class="row"><b>Lead tracker</b><small>${final.changes} lead changes</small></div>
@@ -1229,7 +1234,7 @@ function renderPlays(panel,focus=''){
  let list=[],pos=-1,only=false,timer=null,drag=null,step=0,skip=false
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const getStep=()=>track.firstElementChild?.getBoundingClientRect().width||0
- const whom=e=>e.name?`<button class="who" data-player="${index},${e.side},${e.n}">#${e.n} ${e.name}</button>`:`<span class="who">${e.team}</span>`
+ const whom=e=>e.name?`<button class="who" data-player="${index},${e.side},${e.n}">${shirtLabel(e.n)}${e.name}</button>`:`<span class="who">${e.team}</span>`
  function explanation(e){
   const count=events.slice(0,e.idx+1).filter(t=>t.n===e.n&&t.side===e.side)
   const pts=count.reduce((s,t)=>s+t.points,0)
@@ -1261,7 +1266,7 @@ function renderPlays(panel,focus=''){
   node.setAttribute('aria-current','step')
   const [ours,theirs]=e.score.split('–'),isKog=e.side==='KOG'
   const playName=e.icon==='📋'?'Score entry':e.points===3?'Three!':e.points===2?'Two points':e.points===1?'Free throw':e.label==='Personal foul'?'Foul':e.label.replace('Score sheet entry','Entry')
-  el('.now').innerHTML=`<div class="our-score"><span>KOG</span>${ours}</div><div class="mid"><b>Q${e.q}</b><small>${e.diff===0?'Tied':(e.diff>0?'KOG':opp)+' +'+Math.abs(e.diff)}</small></div><div class="their-score">${theirs}<span>${opp}</span></div>`
+  el('.now').innerHTML=`<div class="our-score"><span>KOG</span>${ours}</div><div class="mid"><b>${periodLabel(e.q)}</b><small>${e.diff===0?'Tied':(e.diff>0?'KOG':opp)+' +'+Math.abs(e.diff)}</small></div><div class="their-score">${theirs}<span>${opp}</span></div>`
   if(e.points!==1&&e.points!==3)panel.shotVisit=null
   else if(panel.shotVisit?.play!==e.idx)panel.shotVisit={play:e.idx,elapsed:0,still:false}
   el('.frame').className='frame '+(isKog?'us':'them')
@@ -1291,8 +1296,8 @@ function renderPlays(panel,focus=''){
   pos=-1
   track.innerHTML=list.map((e,j)=>{
    const split=j>0&&e.q!==list[j-1].q
-   return `<button type="button" class="dot ${e.side==='KOG'?'us':'them'}${split?' split':''}" tabindex="-1" data-pos="${j}" aria-label="Q${e.q}, ${e.team}, ${e.name||''}, ${e.label}, ${e.score}">
-   ${split?`<span class="division">Q${e.q}</span>`:''}<i></i>
+   return `<button type="button" class="dot ${e.side==='KOG'?'us':'them'}${split?' split':''}" tabindex="-1" data-pos="${j}" aria-label="${periodLabel(e.q)}, ${e.team}, ${e.name||''}, ${e.label}, ${e.score}">
+   ${split?`<span class="division">${periodLabel(e.q)}</span>`:''}<i></i>
    <span class="station"><span class="symbol">${e.icon}</span><b>${e.score}</b></span></button>`
   }).join('')
   let slot=list.findIndex(e=>e.idx>=target)
@@ -1383,7 +1388,7 @@ function renderPlays(panel,focus=''){
    if(e.q!==prev){
     const seq=range(e.q)
     const sum=side=>seq.reduce((v,k)=>v+(k.side===side?k.points:0),0)
-    header=`<div class="row cap period-title"><b>Q${e.q} · Quarter score</b><span>KOG ${sum('KOG')}–${sum('Opponent')} ${opp}</span></div>`
+    header=`<div class="row cap period-title"><b>${periodLabel(e.q)} · Period score</b><span>KOG ${sum('KOG')}–${sum('Opponent')} ${opp}</span></div>`
     prev=e.q
    }
    return header+`<div class="event ${e.tag?'decisive':''}"><span class="icon">${e.icon}</span><div><small><b class="${term}">${e.team}</b> · ${e.label}</small>
