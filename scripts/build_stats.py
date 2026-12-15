@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+import runpy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -1089,6 +1090,8 @@ def main() -> None:
     print(f"Seasons manifest: {len(manifest)} season(s)")
 
     publish_links(links)
+    # Both the offline builder and the EMP updater publish the same home page.
+    runpy.run_path(str(ROOT / "site" / "render.py"))
 
 
 if __name__ == "__main__":

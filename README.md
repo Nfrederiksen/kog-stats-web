@@ -1,67 +1,28 @@
-# KOG Stats Web
+# Kungsholmen OG stats
 
-Static site plus scripts for tracking Kungsholmen OG game data from Profixio EMP feeds.
+[Game centre](https://nfrederiksen.github.io/kog-stats-web/) · [Legacy and earlier seasons](https://nfrederiksen.github.io/kog-stats-web/legacy.html) · [Jersey colors](https://nfrederiksen.github.io/kog-stats-web/#colors)
 
-## Repository Layout
+GitHub Pages serves `docs/` from `main`. V20 is the mobile-first home page. Its Legacy button opens the original site with its season selector. Both use the same published basketball data. The switch is manual and collects no comparison analytics.
 
-- `docs/` – publishable site (GitHub Pages compatible). Fetches its data from `docs/data/`.
-- `data/raw/` – raw EMP responses (`game_<id>.json`).
-- `data/processed/` – auto-generated summaries & pretty dumps.
-- `data/sources.txt` – list of EMP URLs to fetch.
-- `scripts/` – automation helpers (`update_stats.py`, `build_stats.py`).
-- `NOTES.md` – extra references.
+## Run locally
 
-## Updating Stats Manually
+Use Python 3.12 with the Europe/Stockholm time zone available. From a current checkout run
 
-1. Append the new game feed URL to `data/sources.txt` (one per line).
-2. Run the fetch + build step:
-
-   ```bash
-   python3 scripts/update_stats.py
-   ```
-
-   This will:
-   - download each URL to `data/raw/game_<id>.json` (skipping URLs whose match is already cached)
-   - regenerate summaries & pretty JSON in `data/processed/`
-   - update `docs/data/kog_players.json`
-   - write metadata (`docs/data/last_updated.json`)
-3. Commit the updated files and push. GitHub Pages (docs/) will automatically display the new stats and “Last Updated” badge after deployment.
-
-## Suggested GitHub Actions Workflow
-
-You can automate the above by adding `.github/workflows/update-stats.yml`:
-
-```yaml
-name: Update Stats
-
-on:
-  push:
-    branches: ["main"]
-
-permissions:
-  contents: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - run: python3 scripts/update_stats.py
-
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw data/processed docs/data
-          git diff --cached --quiet || git commit -m "chore: refresh stats"
-          git push
+```sh
+python3 scripts/build_stats.py
+python3 -m unittest discover -s tests
+python3 -m http.server 8000 --directory docs --bind 127.0.0.1
 ```
 
-If you use GitHub Pages with the `docs/` folder, this commit is enough to retrigger the site build.
+Open [localhost](http://127.0.0.1:8000/). Use HTTP so both designs can fetch their data. No npm build or AI service is required.
+
+## Maintain the site
+
+- [Game day](GAME_DAY.md) covers scores, scouts, updates and publishing.
+- [Data reference](DATA.md) describes the sources, corrections and season rollover.
+- [Agent instructions](AGENTS.md) define repeatable tasks and verification.
+- [Roadmap](ROADMAP.md) separates shipped features from future automation.
+
+Edit `site/render.py`, the templates in `site/` and the browser assets in `docs/ui/`. Running `python3 site/render.py` regenerates `docs/index.html` from the existing published feeds. Running the full builder first regenerates those feeds and then the page. The static HTML embeds game data so the main views do not depend on a sequence of live API requests. The browser reads the season jersey configuration separately.
+
+`python3 scripts/update_stats.py` fetches missing configured EMP feeds and runs the same builder. It skips cached matches. Neither script reads PDFs. A push to main runs Update Stats and can create a follow-up refresh commit. Check the final Pages deployment and the live site.

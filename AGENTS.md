@@ -13,48 +13,22 @@ commit. A Pages deployment then publishes the site. Before pushing after a
 long-running change, fetch/rebase on `origin/main` to account for that bot
 commit.
 
-## 2026–27 current context
+## V20 and data ownership
 
-Treat the source files below as authoritative, rather than any prose in this
-document. At the time this handoff was written, the season has two played games
-and a 1–1 record:
+Read [GAME_DAY.md](GAME_DAY.md) and [DATA.md](DATA.md) for the actual workflow and source files. [ROADMAP.md](ROADMAP.md) separates planned automation from commands that work today. Keep these documents current.
 
-| Date | Match ID | Result |
-| --- | ---: | --- |
-| 19 Sep 2026 | `32726810` | KOG 74–67 Skuru Basket |
-| 10 Oct 2026 | `32726822` | Tumba Basket 68–55 KOG |
+- Preserve the approved V20 mobile design, timeline illustrations, player emoji summaries, schedule, season records, heatmap and Wrapped archive. Keep the Legacy switch available until the owner asks to retire it.
+- Edit `site/render.py` and its templates, and `docs/ui/` for the browser code, styles and sprite assets. The original site lives in `docs/legacy.html`. The builder generates `docs/index.html`. Rebuild and commit the page after data or template changes.
+- Read the current season and schedule every time. Never hard-code the latest result, next game or season totals. Derive numerical displays from validated game data. Coach and scouting content must remain optional.
+- Keep opponent colors in the season file. Default to red with white trim. White and light jerseys get black trim and numbers. Preserve KOG branding, front underscores for single digits, and plain back numbers.
+- Treat manual ledgers as source files. For now cumulative PDF player overrides still require explicit updates. Do not treat the planned PDF import command as available.
+- Preserve unrelated work. Check git status and origin first. Use a clean checkout when the local tree is dirty or stale.
 
-The next listed fixture is away to Odysseas BF (`32726807`) on 25 Oct 2026.
-Always read `data/schedule_26-27.csv` again before reporting an upcoming game;
-it is the live schedule source.
+## Usual requests
 
-- Season key: `26-27`; KOG Profixio team ID: `1403069`.
-- `scripts/build_stats.py` has the ordered `SEASONS` configuration. Add a new
-  season there as well as its schedule when the time comes.
-- This season currently has no `data/sources_26-27.txt`: the two game updates
-  came from official PDF protocols, not Profixio EMP feeds.
-- Player jersey numbers can change between protocols. The current published
-  number must be the latest official protocol number, not a guessed historic
-  number.
+“Prep the next card” means the pre-game scout (i). Find the fixture in the schedule and analyze the opponent PDFs provided, normally under `/mnt/c/Users/NicholasFrederiksen/Downloads/BASKET_TEAM_OPP_REPORTS/` in WSL. Ask for the PDFs and location if none are usable. Deduplicate matches by ID. Include sample size, key scorers, trends, roster uncertainty and actionable priorities. Use the exact season and opponent plus numeric matchId so a rematch keeps the earlier game plan. Verify the matchup and Legacy card.
 
-## Data ownership
-
-| Need | Edit this source | Generated / displayed result |
-| --- | --- | --- |
-| Fixture, venue, final score | `data/schedule_26-27.csv` | `docs/data/26-27/kog_schedule.json` |
-| Which PDF-protocol games have player stats | `data/manual_stats_26-27.json` | season metadata, schedule `hasStats` |
-| Current cumulative player totals from PDFs | `data/overrides_26-27.json` | `docs/data/26-27/kog_players.json` |
-| Protocol play-by-play without EMP | `docs/data/26-27/playbyplay/game_<matchId>.json` | Game-card Play-by-play panel |
-| KOG post-game coach debrief | `docs/data/game_reviews.json` | Second game-card info button |
-| Opponent pre-game scout | `docs/data/opponent_scouts.json` | First game-card info button |
-| Footer links | `data/links.txt` | `docs/data/kog_links.json` |
-| UI / mobile behaviour | `docs/index.html` | GitHub Pages UI |
-
-Do not hand-edit generated `docs/data/<season>/kog_players.json`,
-`kog_schedule.json`, `last_updated.json`, `docs/data/seasons.json`, or
-`docs/data/kog_links.json`. Rebuild them from the source files. The exception
-is a deliberately hand-authored manual protocol ledger in the season's
-`playbyplay/` directory.
+“Update the game” means the full stats, play-by-play, diff (d), and candid coach debrief (k). Ask for the official game sheet and its location if missing. Additional user observations need attribution. Distinguish observed events from suggestions. Include concrete weaknesses and practical improvements. Keep any existing pre-game report. V20 shows these in the matchup and recap. Legacy uses the card icons.
 
 ## Adding a completed 2026–27 game from a PDF protocol
 
@@ -91,13 +65,13 @@ not invent play-by-play or possession metrics.
 
 ## Coach reports and scouting
 
-Post-game reviews should be upbeat without hiding the result: identify a
+Post-game reviews should be frank and constructive: identify a
 concrete strength, quote the supporting stat, and turn it into a practical
 next-game takeaway. The Tumba review is a useful model: it credits the 32–32
 second half and 16–14 fourth quarter while accurately recording the 55–68 loss.
 
 For a pre-game scout, add one object to `docs/data/opponent_scouts.json` with
-the exact opponent text used in the schedule. State the sample size and dates,
+the exact opponent text used in the schedule and numeric `matchId`. State the sample size and dates,
 flag roster/jersey uncertainty, and avoid claims beyond the supplied reports.
 The Tumba scout demonstrates a three-game sample; the Skuru scout demonstrates
 a one-game sample. Keep coach advice specific and actionable.
@@ -127,6 +101,7 @@ python3 scripts/build_stats.py
 jq -e . docs/data/26-27/kog_schedule.json >/dev/null
 jq -e . docs/data/26-27/kog_players.json >/dev/null
 jq -e . docs/data/game_reviews.json >/dev/null
+python3 -m unittest discover -s tests
 git diff --check
 ```
 

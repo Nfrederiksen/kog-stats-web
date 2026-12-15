@@ -292,3 +292,26 @@ section:has(.rank-tabs)>:not(.stat-scroll){flex:none}
  .home-layout>div:nth-child(4) .head{margin-top:4px}
  .season-highs{margin-top:18px}
 }
+
+@font-face{font-family:KOGCompactV2;src:url(jersey-digits.ttf) format("truetype");font-weight:400;font-style:normal;unicode-range:U+0030-0039,U+005F}
+footer{display:flex;align-items:center;justify-content:space-between}
+.legacy{color:var(--a);font-size:14px}
+#home header .legacy{border-radius:20px;min-height:36px;border:1px solid #65518d;padding:0 12px}
+#home header .cap{display:block;font-size:10px}
+#home header strong{display:block}
+.chart,.matrix{overflow-x:auto}
+.chart a{min-width:28px}
+.matrix table{min-width:calc(78px + var(--games) * 28px)}
+.matrix thead th:first-child{z-index:1}
+.hero h1,.kit-row b{overflow-wrap:anywhere}
+.kit-tools{margin:14px 0 4px;gap:12px}
+.kit-tools button{flex-shrink:0}
+.kit-tools button:disabled{color:var(--mut);opacity:.65}
+.kit-row{display:grid;align-items:center;grid-template-columns:46px 1fr 48px;gap:16px;min-height:80px;border-top:1px solid var(--line);cursor:pointer}
+.kit-row small{display:block;font-variant-numeric:tabular-nums;margin-top:3px}
+.kit-row input{width:46px;height:46px;border:1px solid #ffffff50;border-radius:12px;padding:4px;background:#282436;cursor:pointer}
+.kit-row input::-webkit-color-swatch-wrapper{padding:0}
+.kit-row input::-webkit-color-swatch{border:none;border-radius:7px}
+#kit-publish textarea{width:100%;margin-top:16px;background:#151322;border:1px solid #504761;color:#ede9ff;padding:10px;border-radius:10px}
+#kit-copy{flex:1;background:var(--a);color:#191029;border-radius:11px}
+#kit-message{display:block;margin-top:10px}

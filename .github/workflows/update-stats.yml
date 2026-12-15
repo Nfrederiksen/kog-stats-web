@@ -22,6 +22,9 @@ jobs:
       - name: Fetch feeds and rebuild stats
         run: python3 scripts/update_stats.py
 
+      - name: Check season boundaries and report fallbacks
+        run: python3 -m unittest discover -s tests
+
       - name: Write site version marker
         env:
           BUILD_COMMIT: ${{ github.sha }}
@@ -50,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw data/processed docs/data
+          git add data/raw data/processed docs/data docs/index.html
           if git diff --cached --quiet; then
             echo "changes=false" >> "$GITHUB_OUTPUT"
           else

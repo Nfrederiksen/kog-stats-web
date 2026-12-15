@@ -27,7 +27,7 @@ const foulShot=(()=>{
  const canvas=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
  const ctx=a=>a.getContext('2d',{willReadFrequently:true})
  const source=new Image(),crest=new Image()
- source.src=FT_SHEET
+ source.src='ui/free-throw.jpg'
  crest.src=document.querySelector('header img').src
  // Markers follow the left shoulder and collar. Quads run TL, TR, BR, BL.
  const fit=[
@@ -82,7 +82,14 @@ const foulShot=(()=>{
   'M62 443Q80 475 105 441C109 488 122 524 115 550S104 579 114 610L79 600Q65 585 75 558C86 522 64 491 62 443ZM75 622L115 634Q105 662 97 765H54Q63 657 75 622Z',
   'M60 451Q76 482 102 452C108 498 119 536 112 563S103 586 115 617L76 606Q65 590 72 568C84 536 61 491 60 451ZM74 629L113 640Q103 668 95 765H54Q60 665 74 629Z'
  ].map(d=>new Path2D(d))
- function redKit(body,n){
+ function shadeFabric(px,i,brightness,kit,strength=1){
+  for(let k=0;k<3;k++){
+   const tone=kit.rgb[k]
+   const value=brightness<1?tone*brightness:tone+(255-tone)*Math.min(.4,(brightness-1)*.55)
+   px[i+k]+=(value-px[i+k])*strength
+  }
+ }
+ function guestKit(body,n,kit){
   const c=canvas(W,H),g=ctx(c)
   g.drawImage(body,0,0)
   const data=g.getImageData(0,0,W,H),px=data.data
@@ -93,10 +100,7 @@ const foulShot=(()=>{
    if(!px[i+3])continue
    const light=px[i+1],t=Math.min(1,(light-19)/37,(122-light)/26)
    if(t<=0)continue
-   const amt=Math.min(1,t)
-   px[i]+=(light*3.1-px[i])*amt
-   px[i+1]*=1-.53*amt
-   px[i+2]*=1-.36*amt
+   shadeFabric(px,i,light/74,kit,t)
   }
   g.putImageData(data,0,0)
   // Hide any remaining stripe edges along the silhouette, keeping the outer ink.
@@ -118,7 +122,7 @@ const foulShot=(()=>{
   fabric.addColorStop(.7,'#f8faff')
   fabric.addColorStop(1,'#ffffff')
   g.globalCompositeOperation='source-over'
-  g.fillStyle=fabric
+  g.fillStyle=kit.darkTrim?kit.trim:fabric
   g.fill(panel)
   g.lineJoin='round'
   g.lineWidth=1.65
@@ -145,7 +149,7 @@ const foulShot=(()=>{
  'M9 0H43L52 9V30L45 37L52 44V65L43 74H9L0 65V44L7 37L0 30V9ZM16 14V30H36V14ZM16 44V60H36V44Z',
  'M9 0H43L52 9V65L43 74H0V59H36V45H9L0 36V9ZM16 15V31H36V15Z'
  ].map(s=>new Path2D(s))
- function print(number,kog,back=false){
+ function print(number,kog,back,kit){
   const c=canvas(440,240),g=ctx(c)
   g.scale(2,2)
   if(kog&&!back)g.drawImage(crest,2,12,76,92)
@@ -171,8 +175,8 @@ const foulShot=(()=>{
   for(const digit of text){
    const d=digit==='_'?new Path2D('M0 59H52V74H0Z'):digits[Number(digit)]
    if(d){
-    g.strokeStyle=kog?'#121621':'#721328';g.lineWidth=5;g.lineJoin='round';g.stroke(d)
-    g.fillStyle='#fff';g.fill(d,'evenodd')
+    g.strokeStyle=kog||!kit.darkTrim?'#121621':'#fff';g.lineWidth=5;g.lineJoin='round';g.stroke(d)
+    g.fillStyle=kog?'#fff':kit.trim;g.fill(d,'evenodd')
    }
    g.translate(62,0)
   }
@@ -196,7 +200,7 @@ const foulShot=(()=>{
    }
    if(u<0||u>=1||v<0||v>=1)continue
    const k=4*(i+j*crop.width)
-   const light=back?(kog?p[k+1]:p[k]*.30):kog?p[k+1]:p[k]/3.1
+   const light=kog?p[k+1]:76
    u-=(back?-.12:.115)*u*(1-u)
    const sx=Math.floor(u*art.width),sy=Math.floor(v*art.height)
    const shade=(.96-.19*Math.pow(u,4)-.095*v+.046*Math.sin(Math.PI*u*3))*Math.max(.52,Math.min(1.025,light/73))
@@ -310,7 +314,7 @@ const foulShot=(()=>{
    'M155 882Q180 904 199 881L206 1035L159 1037ZM158 1052H199L215 1140H165Z'
   ]
  ]
- const threeSources=THREE_SHEETS.map(src=>{const img=new Image();img.src=src;return img})
+ const threeSources=['ui/63848.jpg','ui/63849.jpg'].map(src=>{const img=new Image();img.src=src;return img})
  const threeReady=threeSources.map(img=>img.decode())
  const cropTop=360
  // The source JPEG has several slightly different greys for the same
@@ -339,7 +343,7 @@ const foulShot=(()=>{
   g.drawImage(layer,0,785)
   g.restore()
  }
- function jumper(angle,n,kog){
+ function jumper(angle,n,kog,kit){
   const height=kog?H+jumpHeight:H
   const c=canvas(W,height),g=ctx(c)
   // 2720x1530. Exclude the vertical grid lines and keep the airborne ball.
@@ -352,9 +356,7 @@ const foulShot=(()=>{
    if(!p[i+3])continue
    const l=p[i+1]
    if(l<20)continue
-   p[i]=Math.min(255,l*2.35)
-   p[i+1]=l*.28
-   p[i+2]=l*.46
+   shadeFabric(p,i,l/111,kit)
   }
   t.putImageData(data,0,0)
   g.save()
@@ -367,24 +369,24 @@ const foulShot=(()=>{
   material.addColorStop(.58,'#fff')
   material.addColorStop(1,'#cbd1dc')
   const cut=new Path2D(panels[angle][n])
-  g.fillStyle=material;g.fill(cut)
+  g.fillStyle=kit.darkTrim?kit.trim:material;g.fill(cut)
   g.strokeStyle='#32122a';g.lineWidth=1.6;g.stroke(cut)
   g.restore()
   // Keep the outside ink line where a white panel meets the silhouette.
   const final=g.getImageData(0,0,W,H),out=final.data
   for(let i=4*W*(870-cropTop);i<out.length;i+=4){
    if(!out[i+3]||out[i+1]<130)continue
-   if(p[i-5]<75||p[i+11]<75){
+   if(out[i-5]===0||out[i+11]===0){
     out[i]=30;out[i+1]=24;out[i+2]=36
    }
   }
   g.putImageData(final,0,0)
   return c
  }
- function threeFrames(e,kog){
-  const angle=e.threeAngle,art=print(e.n,kog,true)
+ function threeFrames(e,kog,kit){
+  const angle=e.threeAngle,art=print(e.n,kog,true,kit)
   return backs[angle].map((quad,n)=>{
-   const sprite=jumper(angle,n,kog)
+   const sprite=jumper(angle,n,kog,kit)
    const c=canvas(400,sprite.height),g=ctx(c)
    g.drawImage(sprite,30,0)
    applyInk(g,art,quad.map((v,k)=>v+(k%2?-cropTop:30)),kog,true)
@@ -392,12 +394,13 @@ const foulShot=(()=>{
   })
  }
  function frames(e){
-  const kog=e.side==='KOG',key=[e.side,e.n,e.threeAngle].join('/')
+  const kog=e.side==='KOG',kit=jerseyColors.palette(e.opponent)
+  const key=[e.side,e.n,e.threeAngle,kog?'':kit.color].join('/')
   if(kits.has(key))return kits.get(key)
-  const art=e.points===3?null:print(e.n,kog)
-  const set=e.points===3?threeFrames(e,kog):layers.map(([body,arms],n)=>{
+  const art=e.points===3?null:print(e.n,kog,false,kit)
+  const set=e.points===3?threeFrames(e,kog,kit):layers.map(([body,arms],n)=>{
    const c=canvas(400,H),g=ctx(c)
-   g.drawImage(kog?body:redKit(body,n),25,0)
+   g.drawImage(kog?body:guestKit(body,n,kit),25,0)
    applyInk(g,art,fit[n].quad.map((v,k)=>v+(k%2?0:25)),kog)
    if(n>=2&&n<=6){
     // The far shoulder goes behind the jersey, the near arm and hands in front.
@@ -551,14 +554,14 @@ const games=DATA.logs.map((d,i)=>{
  return d.events.filter(e=>e.length===5).map(([q,score,n,side,key],idx)=>{
   const pair=score.split('-').map(Number)
   if(d.homeOrAway==='away')pair.reverse()
-  const [icon,label,points=0]=actions[key],diff=pair[0]-pair[1],sign=Math.sign(diff)
+  const [icon,label,points=0]=actions[key]||['📋',key],diff=pair[0]-pair[1],sign=Math.sign(diff)
   const flip=sign&&lead&&sign!==lead
   if(flip)changes++
   if(sign)lead=sign
   const tag=flip?'Lead change':points&&!diff?'Tied':''
   const threeAngle=points===3?(side==='KOG'?0:1):null
   const finish=threeAngle===0?threeFinishes[rearIndex++%threeFinishes.length]:null
-  return {q,threeAngle,finish,foulPose:icon==='🥊'?fouls++%4:null,pose:points===2?twoPoses[twos++%twoPoses.length]:null,score:pair.join('–'),n,side,icon,label,points,idx,diff,tag,changes,
+  return {opponent:d.opponent,q,threeAngle,finish,foulPose:icon==='🥊'?fouls++%4:null,pose:points===2?twoPoses[twos++%twoPoses.length]:null,score:pair.join('–'),n,side,icon,label,points,idx,diff,tag,changes,
    name:d.rosters[side][n],team:side==='KOG'?'KOG':opponent(d)}
  })
 })
@@ -572,7 +575,7 @@ function playerCard(id){
  dialog.innerHTML=`<div class="row"><small class="cap a">${side==='KOG'?'KOG':opponent(log)} · #${n}</small><button class="dismiss">Close</button></div>
  <h2 id="player-title">${name}</h2><p>${total(plays)} points · KOG vs ${opponent(log)}</p>
  <div class="personal">${counts}</div>
- ${[1,2,3,4].map(q=>{
+ ${[...new Set(games[i].map(e=>e.q))].map(q=>{
  const rows=plays.filter(e=>e.q===q)
  return `<div class="strip"><b>Q${q}</b><span>${rows.map(e=>`<span title="${e.label}" aria-label="${e.label}">${e.icon}</span>`).join(' ')||'–'}</span><b>${total(rows)} pts</b></div>`}).join('')}
  <p class="tiny">In play order. A dash means no recorded action.</p>
@@ -605,7 +608,8 @@ function playerArt(e,whistle){
  const ft=e.points===1, kog=e.side==='KOG'
  const pose=ft?'line':e.pose
  const ink='#161528', white='#f7f9ff', gray='#bac5d5', edge='#76869b'
- const kit=home=>home?['#444653','#20212e','#636775','#131524']:['#e5233d','#970f29','#ff5256','#fff8ed']
+ const guest=jerseyColors.palette(e.opponent)
+ const kit=home=>home?['#444653','#20212e','#636775','#131524']:[guest.color,guest.shadow,guest.light,guest.trim]
  const [cloth,deep]=kit(kog)
  const tr=(move,content)=>`<g transform="${move}">${content}</g>`
  const path=(d,fill='none',stroke='none',width=2)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`
@@ -649,18 +653,18 @@ function playerArt(e,whistle){
   return tr(`translate(${x} ${y}) rotate(${tilt}) scale(${lean*scale} ${scale})`,
    (rival?shape('M-34 96L-53 181H-6L3 138L19 181H64L36 93Z',cloth,3)+
     path('M-32 119L-41 164L-7 130L13 125L41 136L33 109Z',deep)+
-    line('M-31 114L-44 168M35 113L54 164',white,kog?3:9):'')+
+    line('M-31 114L-44 168M35 113L54 164',kog?white:seam,kog?3:9):'')+
    shape('M-14 -34L-13 -16L-30 -8L-11 18L13 19L25 -6L12 -15L13 -32Z')+
    path('M-14 -31L-11 -16L-18 -10L4 5L11 -5L7 -16L11 -22Z',edge)+
    shape('M-15 -15L-32 -10Q-28 13 -43 26L-34 51L-38 62L-34 69L-40 80L-36 90L-41 116H44L38 89L41 78L36 68L38 58L34 50L43 25Q29 15 32 -10L15 -15Q11 -3 0 4Q-9 -3 -15 -15Z',cloth)+
    path('M-31 -6L-25 16L-17 10L-25 28L-20 51L-29 40L-24 55L-5 77L-25 67L-23 74L-38 79L-34 68L-38 62L-33 50L-42 26Q-28 16 -31 -6M29 -8Q26 20 40 26L33 49L20 63L31 57L3 83L25 76L36 65L34 49L30 29L22 15Z',deep)+
    path('M-22 -8L-17 -10L-1 14L-14 8L-25 15ZM20 -10Q28 -8 24 5L14 24L13 12L4 20ZM-16 46L15 60L5 61L-3 66L-21 52ZM-28 77L24 94L-8 93L-27 90Z',light)+
    line('M-14 -14Q-9 -5 0 4Q11 -4 15 -14M-32 -9Q-28 12 -42 26M32 -9Q29 15 42 25',seam,5)+
-   line('M-17 -13L0 8L18 -13',white,2.2)+
+   line('M-17 -13L0 8L18 -13',kog?white:seam,2.2)+
    (kog?line('M-40 26L-33 52L-36 60L-33 68L-38 80L-35 88L-39 114M40 26L33 52L36 61L34 68L39 78L36 88L41 113',white,2.2):
-    path('M-42 26Q-35 20 -31 14L-26 48L-28 60L-24 69L-28 81L-24 91L-28 115H-39L-35 90L-39 80L-33 69L-37 62L-33 51ZM42 25Q35 19 31 14L26 48L28 60L25 68L30 79L26 90L31 115H42L37 89L40 78L35 68L37 58L33 50Z',white))+
+    path('M-42 26Q-35 20 -31 14L-26 48L-28 60L-24 69L-28 81L-24 91L-28 115H-39L-35 90L-39 80L-33 69L-37 62L-33 51ZM42 25Q35 19 31 14L26 48L28 60L25 68L30 79L26 90L31 115H42L37 89L40 78L35 68L37 58L33 50Z',seam))+
    line('M-29 -10Q-24 17 -38 28M29 -10Q26 18 38 28M-34 62L-14 74L-29 71M6 79L33 59L20 72M-26 83L9 90M-15 58L2 65',ink,1.5)+net+
-   (rival?'':tr('skewY(4)',kog?`<text x="6.4" y="44" text-anchor="middle" fill="#fff" stroke="${ink}" stroke-width="2.6" paint-order="stroke" font-size="26" font-family="KOGCompactV2,sans-serif" font-weight="400">${jerseyNumber(e.n,kog)}</text>`:`<text x="0" y="44" text-anchor="middle" fill="#fff" stroke="${ink}" stroke-width="2.6" paint-order="stroke" font-size="${ft?35:32}" font-family="Arial,sans-serif" font-weight="1000" font-style="italic">${e.n}</text>`))+
+   (rival?'':tr('skewY(4)',kog?`<text x="6.4" y="44" text-anchor="middle" fill="#fff" stroke="${ink}" stroke-width="2.6" paint-order="stroke" font-size="26" font-family="KOGCompactV2,sans-serif" font-weight="400">${jerseyNumber(e.n,kog)}</text>`:`<text x="0" y="44" text-anchor="middle" fill="${seam}" stroke="${guest.darkTrim?white:ink}" stroke-width="2.6" paint-order="stroke" font-size="${ft?35:32}" font-family="Arial,sans-serif" font-weight="1000" font-style="italic">${e.n}</text>`))+
    tr(`translate(2 -33) rotate(${headTilt})`,
     shape('M-18 -2C-20 -17 -12 -25 0 -25C13 -25 19 -17 19 -4Q20 7 12 20Q8 25 1 24Q-12 20 -16 9Z','#d4ddea')+
     path('M-17 -5Q-16 -18 -6 -21Q-13 -9 -7 4Q-1 16 12 16Q7 24 0 22Q-16 15 -17 -5',edge)+
@@ -719,7 +723,7 @@ function playerArt(e,whistle){
   // Both poses use the centre of the waistband as their origin. The shorts
   // connect the planted hip and kicking hip, with a continuous outer seam.
   function kickOff(){
-   const [,shade,highlight]=kit(kog)
+   const [,shade,highlight,trim]=kit(kog)
    const waist=high?'translate(92 150) rotate(-33)':'translate(82 148) rotate(-14)'
    const tucked=shape('M87 201Q84 212 76 215L38 206L38 193Q52 193 62 197L79 199Z','#35394c')+
     path('M60 198L79 202L73 208L52 197Z','#727a90')+
@@ -737,9 +741,9 @@ function playerArt(e,whistle){
     'M-25 -3L22 0L22 23L-6 40L-23 54Q-43 45 -52 28L-35 13Z':
     'M-24 -2L22 1L12 33L-10 42L-17 63Q-37 63 -53 52L-40 25L-32 13Z',cloth,2.7)+
     path(high?'M-47 32L-10 19L16 23L-7 38L-24 52Z':'M-42 53L-30 29L-9 12L14 23L-11 38L-19 60Z',shade)+
-    (high?line('M-19 3L-33 17L-46 30',white,kog?2:8)+
+    (high?line('M-19 3L-33 17L-46 30',kog?white:trim,kog?2:8)+
      (kog?line('M-14 5L-29 21L-42 34M-10 7L-25 24L-38 37',white,2):''):
-     line('M-19 2L-32 22L-46 52',white,kog?2:8)+
+     line('M-19 2L-32 22L-46 52',kog?white:trim,kog?2:8)+
      (kog?line('M-14 4L-28 25L-41 54M-10 6L-23 27L-36 56',white,2):''))+
     line(high?'M-48 24Q-37 41 -20 50':'M-50 48Q-39 56 -17 58',ink,2)
    // Near thigh, kneecap and tapered calf. The toe and heel rotate with the ankle.
@@ -757,7 +761,7 @@ function playerArt(e,whistle){
     path('M-15 15L5 27L-4 17L11 22L37 9L29 17L46 11L46 19L15 33L-4 34L-21 25Z',shade)+
     path('M-19 6L8 4L-4 10L7 9L-10 17ZM17 6L36 -4L40 -3L30 7Z',highlight)+
     (kog?line('M-2 11Q16 3 39 -2M0 15Q24 6 40 3M2 19Q28 10 41 8',white,2.15):
-     path('M-8 12Q18 0 40 -3L42 6Q22 8 0 21Z',white))+
+     path('M-8 12Q18 0 40 -3L42 6Q22 8 0 21Z',trim))+
     line('M19 -1Q33 -8 42 -6L44 -3L49 -2L47 20L40 23Q10 40 -10 32M43 0L42 20',ink,2.5)+
     line('M-17 24L-7 28M-4 26L14 29L27 23M-12 9L-5 5',ink,1.35)
    const leg=thigh+tr('translate(62 2)',`<g class="comic-calf" style="--bend:${high?8:14}deg">${shin}</g>`)+shorts
@@ -1172,9 +1176,9 @@ function artwork(e){
 function renderPlays(panel,focus=''){
  panel.cleanup?.()
  const index=panel.dataset.index,events=games[index],g=DATA.games[index],opp=opponent(g),final=events.at(-1)
- const qtr=[1,2,3,4],peak=Math.max(0,...events.map(e=>e.diff)),low=Math.min(0,...events.map(e=>e.diff))
+ const qtr=[...new Set(events.map(e=>e.q))],peak=Math.max(0,...events.map(e=>e.diff)),low=Math.min(0,...events.map(e=>e.diff))
  const range=q=>events.filter(e=>e.q===q)
- const under=range(4).filter(e=>e.points).slice(-6)[0].idx
+ const under=range(final.q).filter(e=>e.points).slice(-6)[0]?.idx??final.idx
  const runs=[]
  for(const event of events){
   if(!event.points)continue
@@ -1183,7 +1187,7 @@ function renderPlays(panel,focus=''){
   run.total+=event.points
   run.end=event.idx
  }
- const best=['KOG','Opponent'].map(team=>runs.filter(r=>r.side===team).sort((a,b)=>b.total-a.total)[0])
+ const best=['KOG','Opponent'].map(team=>runs.filter(r=>r.side===team).sort((a,b)=>b.total-a.total)[0]).filter(Boolean)
  const teamList=['KOG','Opponent'].map(side=>`<optgroup label="${side==='KOG'?'KOG':opp}">`+Object.entries(DATA.logs[index].rosters[side]).filter(([n])=>events.some(e=>e.n===n&&e.side===side)).map(([n,name])=>`<option value="${side},${n}">#${n} ${name}</option>`).join('')+'</optgroup>').join('')
  const x3=i=>3+(i+1)*314/events.length
  const svgY=v=>4+(peak-v)*66/(peak-low)
@@ -1205,7 +1209,7 @@ function renderPlays(panel,focus=''){
  <div class="reel-top"><span class="play-count"></span><span>Swipe through plays</span></div>
  <div class="rail" role="group" aria-label="Game timeline, in play order" tabindex="0"><div class="track"></div></div>
  <div class="transport"><button class="prev" aria-label="Previous play">${icon('prev')}</button><button class="go"></button><button class="next" aria-label="Next play">${icon('next')}</button></div>
- <div class="periods">${['Q1','Q2','Q3','Q4','Finish'].map((v,n)=>`<button data-period="${n+1}">${v}</button>`).join('')}</div>
+ <div class="periods">${[...qtr.map(q=>'Q'+q),'Finish'].map((v,n)=>`<button data-period="${qtr[n]??-1}">${v}</button>`).join('')}</div>
  <div class="filters"><select aria-label="Filter by player"><option value="">All players</option>${teamList}</select><button aria-pressed="false">Scoring only</button></div>
  <div class="plot">
  <div class="row"><b>Lead tracker</b><small>${final.changes} lead changes</small></div>
@@ -1217,7 +1221,7 @@ function renderPlays(panel,focus=''){
  <path class="marker" stroke="white" opacity=".85"/><circle class="pin" r="4" fill="white" stroke="#181624" stroke-width="1.5"/></svg>
  <small>Each step represents a recorded play. Clock times are unavailable.</small></div>
  <div class="runs"><small>Best runs</small>${best.map((r,j)=>`<button data-run="${j}">${r.team} ${r.total}–0</button>`).join("")}</div>
- ${g.matchId===32726857?'<details class="note"><summary>Why the halftime score differs</summary><small>The printed score is 32–25. The log shows 32–27 because a Tyresö two is recorded before the Q3 marker. This view follows the log.</small></details>':''}
+ ${DATA.logs[index].periodNote?`<details class="note"><summary>Why the quarter scores differ</summary><small>${DATA.logs[index].periodNote} This view follows the log.</small></details>`:''}
  <details class="longlist"><summary>Full play log · KOG score first</summary><div class="feed"></div></details>`
  el('.longlist').before(summary)
  function el(s){return panel.querySelector(s)}
@@ -1236,7 +1240,7 @@ function renderPlays(panel,focus=''){
   if(e.idx===final.idx)return `Final · ${ahead} by ${Math.abs(e.diff)}`
   if(e.tag==='Tied')return `Tie game · ${pts} pts so far`
   if(e.tag)return `Lead change · ${ahead} by ${Math.abs(e.diff)}`
-  if(e.icon==='📋')return 'Recorded as #12 / #20'
+  if(e.label==='Score sheet entry #12 / #20')return 'Recorded as #12 / #20'
   if(!e.points)return e.icon==='🥊'?`${fouls} foul${fouls===1?'':'s'} · ${pts} pts`:e.diff?`${ahead} lead by ${Math.abs(e.diff)}`:'All square'
   if(amount>=6)return `${e.team} on a ${amount}–0 run`
   if(e.diff===peak||e.diff===low)return `${ahead}’s largest lead · ${Math.abs(e.diff)} pts`
@@ -1356,7 +1360,7 @@ function renderPlays(panel,focus=''){
  }
  el('.periods').onclick=e=>{
   const q=Number(e.target.dataset.period)
-  if(q)jump(q===5?under:range(q)[0].idx)
+  if(q)jump(q===-1?under:range(q)[0].idx)
  }
  scoring.onclick=()=>{only=!only;fill(list[pos].idx)}
  filter.onchange=()=>fill(0)
@@ -1409,9 +1413,8 @@ function renderPlays(panel,focus=''){
  size.observe(rail)
  panel.cleanup=()=>{stop();size.disconnect()}
  filter.value=focus
- // The preview opens on the two new illustrations in consecutive plays.
- const opener=index==='3'?events.find((e,i)=>e.side==='KOG'&&e.pose==='pull-up'&&events[i+1]?.pose==='floater')?.idx??under:under
- fill(focus?0:opener)
+ fill(focus?0:under)
+
 }
 function pauseAll(){document.querySelectorAll('.flow').forEach(p=>p.pause?.())}
 window.addEventListener('hashchange',pauseAll)

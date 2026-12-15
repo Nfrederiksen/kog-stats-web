@@ -5,6 +5,8 @@
   "location": "Forellhallen",
   "dateLabel": "Sun 13.Dec 18:15",
   "note": "Official match-protocol action ledger, scores home-away, without clock times. The printed quarter table credits Tyresö 9 in Q2 and 16 in Q3; the action ledger places one two-point basket before the Q3 marker, giving 11 and 14. Both total 54–52.",
+  "printedPeriods": {"Opponent": [16, 9, 16, 13]},
+  "periodNote": "The printed halftime score is 32–25. The play log shows 32–27 because a Tyresö two is recorded before the Q3 marker.",
   "rosters": {
     "KOG": {
       "2": "Benjamin Nord Paskin",

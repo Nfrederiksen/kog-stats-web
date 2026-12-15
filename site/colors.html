@@ -1,0 +1,17 @@
+<h1>Jersey colors</h1>
+<p>Choose a primary color for each opponent. Tap a swatch to change it. White and light jerseys get black trim.</p>
+<div class="row kit-tools">
+  <small id="kit-status" role="status">Loading season colors…</small>
+  <button class="link" id="kit-reset" disabled>Reset preview</button>
+</div>
+<div id="kit-list"></div>
+<details id="kit-publish">
+  <summary>Publish for everyone</summary>
+  <p>For site maintainers with GitHub access. Copy the season colors, open the file on GitHub, replace its contents and commit to main. Reload after deployment to see the shared colors.</p>
+  <textarea readonly aria-label="Season color settings" spellcheck="false" rows="6"></textarea>
+  <div class="actions">
+    <button id="kit-copy">Copy colors</button>
+    <a href="https://github.com/Nfrederiksen/kog-stats-web/edit/main/docs/data/SEASON_KEY/opponent_colors.json" target="_blank" rel="noopener">Edit on GitHub ↗</a>
+  </div>
+  <small id="kit-message" role="status"></small>
+</details>
