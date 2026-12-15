@@ -8,7 +8,7 @@ function jerseyNumber(number,kog,back=false){
  return kog&&!back&&/^[0-9]$/.test(text)?'_'+text:text
 }
 let courtSerial=0
-const rearDuration=2350
+const threeDuration=2350
 // Time the apex to the wrist snap. Both sheets continue another 94 px
 // below the normal crop, so the shorts can rise without exposing a cut edge.
 const jumpHeight=90
@@ -464,7 +464,7 @@ const foulShot=(()=>{
    node.style.width=(100*node.width/770)+'%'
    node.style.height=(100*node.height/H)+'%'
   }
-  const duration=rear?rearDuration:1410
+  const duration=three?threeDuration:1410
   const hoop=rear?rearBasket(scene,set):three?threeBasket(scene):swish(scene)
   let id,last
   function draw(){
@@ -1108,25 +1108,50 @@ function rearBasket(scene,set){
 }
 function threeScene(e){
  if(e.threeAngle===0)return rearScene(e)
- // Keep the side view's illustrated ball and basket independent.
+ // Cut to the illustrated ball only after the sprite ball has left the card.
  const {back,net,ring,ball,lip,burst}=basketParts()
+ const rim='translate(598 300) scale(2.84) rotate(-9) translate(-104 -68)'
  return `<span class="shot-scene three-scene" data-angle="${e.threeAngle}" aria-hidden="true">
    <canvas width="400" height="765"></canvas>
    <svg class="shot-hoop" viewBox="0 0 770 765" fill="none">
     <g transform="translate(345 102) scale(2.54)">${burst}</g>
-    <g transform="translate(598 300) scale(2.84) rotate(-9) translate(-104 -68)">
-     ${back}${net}${ring}<g class="three-ball">${ball}</g>${lip}
+    <g transform="${rim}"><g class="three-mesh">${back}</g>${ring}</g>
+    <g class="three-ball" opacity="0"><g transform="translate(-92 -47)">${ball}</g></g>
+    <g transform="${rim}"><g class="three-mesh">${net}</g>${lip}</g>
+    <g class="three-sign" opacity="0" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M-54 -20L-67 -29M-46 -37L-54 -52M-56 -2L-72 -2" stroke="#fff299" stroke-width="6"/>
+     <path d="M56 -28L60 -16L72 -12L60 -8L56 4L52 -8L40 -12L52 -16Z" fill="#fff6ae"/>
+     <g transform="translate(-50 -50)" stroke="#301733" stroke-width="4.3">
+      <path fill="#ffca39" fill-rule="evenodd" d="M33 87Q23 82 14 67L6 55Q2 49 9 43Q4 35 14 28Q28 17 42 27L34 11C30 1 43 -3 47 7L58 32L57 9C57 -1 70 -1 71 9L72 34L80 17C85 8 96 14 92 24L82 56Q79 76 65 88L64 96L34 96ZM18 44C26 32 40 36 39 48C38 61 24 57 18 44Z"/>
+      <path fill="#ff9427" stroke="none" d="M37 88Q65 82 76 58Q74 73 62 86V94H36Z"/>
+      <path d="M9 43L18 44M31 56Q52 53 56 70M42 27L48 39M58 31L59 38M72 34L71 40" fill="none" stroke="#a34822" stroke-width="3"/>
+     </g>
     </g>
    </svg>
   </span>`
 }
 function threeBasket(scene){
- const ball=scene.querySelector('.three-ball')
- ball.style.transformOrigin='92px 47px'
- const fx=ball.animate([{transform:'translate(-30px,-32px) rotate(-60deg)'},{transform:'none'}],
-   {duration:360,fill:'both',easing:'ease-out'})
- fx.pause()
- return {seek(ms){fx.currentTime=Math.max(0,Math.min(ms,360))}}
+ const ball=scene.querySelector('.three-ball'),mesh=scene.querySelectorAll('.three-mesh')
+ const sign=scene.querySelector('.three-sign')
+ return {seek(ms){
+  // Match the rear shot's release-to-rim time, then let the net slow the drop.
+  const t=ms-rimTime
+  const visible=t>=-380&&t<=245
+  ball.setAttribute('opacity',visible?1:0)
+  if(visible){
+   const x=598+t*(t<0 ? .56 : .4),y=300+t*(t<0?2.55:2.05)+.002*t*t
+   ball.setAttribute('transform',`translate(${x} ${y}) scale(${2.2+Math.min(t,0)*.002}) rotate(${-.56*t})`)
+  }
+  // Stretch and recoil around the fixed rim, keeping the mesh in front of the ball.
+  const pull=t>0&&t<190?Math.sin(Math.PI*t/190):0
+  const snap=t>145&&t<405?Math.sin(Math.PI*(t-145)/260)**2:0
+  const warp=`translate(104 68) skewX(${4*pull-9*snap}) scale(${1+.11*pull-.09*snap} ${1+.25*pull-.36*snap}) translate(-104 -68)`
+  for(const layer of mesh)layer.setAttribute('transform',warp)
+  const u=Math.min(1,Math.max(0,(t-90)/300))
+  const pop=1+(u-1)**2*(3*(u-1)+2)
+  sign.setAttribute('opacity',Math.min(1,u*5))
+  sign.setAttribute('transform',`translate(518 ${165-54*pop}) rotate(${24-36*pop}) scale(${1.65*pop})`)
+ }}
 }
 function freeThrowScene(){
  const {back,net,ring,ball,lip,burst}=basketParts()
@@ -1374,7 +1399,7 @@ function renderPlays(panel,focus=''){
     const next=pos+1
     center(next,true)
     if(timer)advance(next)
-   },list[k]?.threeAngle===0?rearDuration+350:1550)
+   },list[k]?.points===3?threeDuration+350:1550)
   }
   advance(pos)
   controls()
