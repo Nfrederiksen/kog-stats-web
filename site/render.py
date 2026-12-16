@@ -660,27 +660,10 @@ def render(season):
             prev = G[i]
             if prev["opponent"] != g["opponent"]:
                 continue
-            head("Last meeting")
-            line("g" + str(i), "KOG vs " + short(g), res(prev), date(prev))
-            if D[i]["events"]:
-                add(f'<a class="link" href="#play{i}">▶ Watch the scoring sequence</a>')
-                leaders = sorted(
-                    box(D[i], "Opponent").items(), key=lambda pair: -pair[1][4]
-                )[:2]
-                if leaders:
-                    add('<div class="box"><h3>Leading scorers · ' + short(g) + "</h3>")
-                    for name, row in leaders:
-                        line("box" + str(i), name, str(row[4]) + " pts")
-                    add("</div>")
-            old = scout(prev)
-            if old:
-                add(
-                    "<details><summary>Previous game plan · "
-                    + date(prev)
-                    + "</summary>"
-                    + scout_text(old)
-                    + "</details>"
-                )
+            head("Previous meeting")
+            add(
+                f'<p>{date(prev)} · {prev["homeOrAway"].title()} · {res(prev)}</p>'
+            )
             break
         end()
 
