@@ -153,7 +153,7 @@ def render(season):
     D = [ledger(g) for g in G]
     logged = sum(bool(d["events"]) for d in D)
     partial = logged < len(G)
-    wrapped_label = "2025–26" if key_now == current and U else label_now
+    wrapped_label = label_now
 
     def coverage():
         if not partial:
@@ -528,14 +528,6 @@ def render(season):
         )
     add("</div></div>")
 
-    def archive():
-        if not U:
-            return
-        add(
-            f'<a href="#wrapped" class="feature"><div><div class="cap a">From the archive</div><h2>2025–26 Wrapped</h2></div><img loading="lazy" src="{img("team-art/max")}" alt=""></a>'
-        )
-
-    archive()
     add('<a class="line" href="#colors">Opponent jersey colors <span>›</span></a>')
     for item in load("kog_links", []):
         if item["url"].startswith("https://"):
@@ -1097,94 +1089,93 @@ def render(season):
             f"{points} pts",
             f"Q{period} · {against(i)}",
         )
-    if U:
-        archive()
-    else:
+    if G and not U:
         add(f'<a class="line" href="#wrapped">{label_now} Wrapped <span>▶</span></a>')
     end()
     page("colors", "team", "team")
     add((project / "colors.html").read_text().replace("SEASON_KEY", key_now))
     end()
-    page("wrapped", "team", "team")
-    slides = [
-        (
-            "20 PTS",
-            "Max Landgren",
-            "Season high in a single game",
-            "max",
-            "vs Kungsholmen NY · 9 Nov 2025",
-        ),
-        (
-            "17 THREES",
-            "Fares Cherif",
-            "Made from beyond the arc",
-            "fares",
-            "10 games · 80 points",
-        ),
-        (
-            "148 PTS",
-            "Anton Jensen Wennberg",
-            "16 games in KOG colours",
-            "anton",
-            "9.2 points per game",
-        ),
-    ]
-    if wrapped_label != "2025–26":
-        slides = []
+    if G and not U:
+        page("wrapped", "team", "team")
+        slides = [
+            (
+                "20 PTS",
+                "Max Landgren",
+                "Season high in a single game",
+                "max",
+                "vs Kungsholmen NY · 9 Nov 2025",
+            ),
+            (
+                "17 THREES",
+                "Fares Cherif",
+                "Made from beyond the arc",
+                "fares",
+                "10 games · 80 points",
+            ),
+            (
+                "148 PTS",
+                "Anton Jensen Wennberg",
+                "16 games in KOG colours",
+                "anton",
+                "9.2 points per game",
+            ),
+        ]
+        if wrapped_label != "2025–26":
+            slides = []
 
-        def portrait(name):
-            art = name.split()[0].lower()
-            return art if (docs / "assets/team-art" / (art + ".png")).exists() else None
+            def portrait(name):
+                art = name.split()[0].lower()
+                return art if (docs / "assets/team-art" / (art + ".png")).exists() else None
 
-        if P:
-            p = P[0]
-            slides.append(
-                (
-                    f"{p['totalPoints']} PTS",
-                    p["name"],
-                    "Season scoring leader",
-                    portrait(p["name"]),
-                    f"{p['gamesPlayed']} games · {p['pointsPerGame']} points per game",
+            if P:
+                p = P[0]
+                slides.append(
+                    (
+                        f"{p['totalPoints']} PTS",
+                        p["name"],
+                        "Season scoring leader",
+                        portrait(p["name"]),
+                        f"{p['gamesPlayed']} games · {p['pointsPerGame']} points per game",
+                    )
                 )
-            )
-        if player_highs(4):
-            value, i, _, name = player_highs(4)[0]
-            slides.append(
-                (
-                    f"{value} PTS",
-                    name,
-                    "Single-game high in available logs",
-                    portrait(name),
-                    against(i),
+            if player_highs(4):
+                value, i, _, name = player_highs(4)[0]
+                slides.append(
+                    (
+                        f"{value} PTS",
+                        name,
+                        "Single-game high in available logs",
+                        portrait(name),
+                        against(i),
+                    )
                 )
-            )
-        if G:
-            g = G[team_high("score")]
-            slides.append(
-                (
-                    f"{g['kogScore']} PTS",
-                    "Kungsholmen OG",
-                    "Highest team score",
-                    None,
-                    f"vs {g['opponent']} · {date(g)}",
+            if G:
+                g = G[team_high("score")]
+                slides.append(
+                    (
+                        f"{g['kogScore']} PTS",
+                        "Kungsholmen OG",
+                        "Highest team score",
+                        None,
+                        f"vs {g['opponent']} · {date(g)}",
+                    )
                 )
+            if not slides:
+                slides.append(
+                    ("KOG", label_now, "Season highlights", None, "No results yet")
+                )
+        add('<div class="stories" aria-live="polite">')
+        for j, (headline, name, caption, art, stat) in enumerate(slides):
+            image = img("team-art/" + art) if art else img("team-logo")
+            add(
+                f'<div class="story" {"" if j == 0 else "hidden"}><div class="cap">KOG &nbsp; / &nbsp; {wrapped_label} Wrapped</div><h1>{headline}</h1><h2>{name}</h2><p>{caption}</p><img loading="lazy" alt="{name}" src="{image}"><b>{stat}</b></div>'
             )
-        if not slides:
-            slides.append(
-                ("KOG", label_now, "Season highlights", None, "No results yet")
-            )
-    add('<div class="stories" aria-live="polite">')
-    for j, (headline, name, caption, art, stat) in enumerate(slides):
-        image = img("team-art/" + art) if art else img("team-logo")
         add(
-            f'<div class="story" {"" if j == 0 else "hidden"}><div class="cap">KOG &nbsp; / &nbsp; {wrapped_label} Wrapped</div><h1>{headline}</h1><h2>{name}</h2><p>{caption}</p><img loading="lazy" alt="{name}" src="{image}"><b>{stat}</b></div>'
+            '</div><div class="progress"><i class="lit"></i>'
+            + "<i></i>" * (len(slides) - 1)
+            + '</div><div class="row story-controls"><button id="prev" disabled>Previous</button><button id="next">Next</button></div>'
         )
-    add(
-        '</div><div class="progress"><i class="lit"></i>'
-        + "<i></i>" * (len(slides) - 1)
-        + '</div><div class="row story-controls"><button id="prev" disabled>Previous</button><button id="next">Next</button></div>'
-    )
-    end()
+        end()
     add("</main><nav>")
     for name, path in [
         ("Home", "M3 10 L12 3 21 10V21H15V14H9V21H3Z"),
