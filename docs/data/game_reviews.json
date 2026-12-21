@@ -300,5 +300,43 @@
       "Practice late-game defense and free-throw situations; the recorded sequence ended with two Tyresö free throws after 52–52.",
       "The printed quarter table differs from the event ledger by one Tyresö basket across Q2/Q3. The protocol does not record attempts, rebounds, turnovers, minutes or clock times."
     ]
+  },
+  {
+    "seasonKey": "26-27",
+    "matchId": 32726862,
+    "swing": "From 12 down to a late lead",
+    "swingDetail": "KOG trailed 45–33 at halftime, led 76–73 in the recorded sequence, and lost after Skuru tied with a three and made a free throw.",
+    "shotSummary": "KOG made eight threes and Skuru nine; KOG made 22 twos to Skuru’s 21.",
+    "title": "KOG Coach Debrief",
+    "summary": "KOG lost 76–77 away to Skuru. The comeback was excellent, but conceding 45 first-half points left too much ground to recover and the team could not close out the lead.",
+    "source": "Official match protocol: Skuru Basket 77–76 Kungsholmen OG, 20 December 2026.",
+    "highlights": [
+      {
+        "title": "A real comeback",
+        "stat": "Q4: KOG 23 · Skuru 13",
+        "note": "KOG trailed 64–53 after three quarters, then moved ahead 76–73. The response showed scoring depth and resilience."
+      },
+      {
+        "title": "Jobe and Elf drove the offense",
+        "stat": "Hawsoon Jobe 27 · Charlie Elf 21",
+        "note": "Jobe made five threes and Elf nine twos and a three. Together they scored 48 of 76."
+      },
+      {
+        "title": "Too much to recover",
+        "stat": "First half: Skuru 45 · KOG 33",
+        "note": "Stenkvist scored 26 and Dahl 19 overall. Plan early communication and help against their leading scorers; the sheet does not establish the defensive cause."
+      },
+      {
+        "title": "The lead slipped away",
+        "stat": "KOG led 76–73 · final 76–77",
+        "note": "Skuru tied the score with a three and then made a free throw. Rehearse protecting a three-point lead and defending without fouling; the protocol has no game-clock times."
+      }
+    ],
+    "takeaways": [
+      "Start with a sharper shared plan for opposing scorers and communicate help early.",
+      "Keep involving Jobe and Elf while creating scoring opportunities for the rest of the group.",
+      "Practice endgame situations with a three-point lead, including disciplined contests and foul decisions.",
+      "The protocol records made shots and fouls, but not misses, rebounds, turnovers, minutes or game-clock times."
+    ]
   }
 ]

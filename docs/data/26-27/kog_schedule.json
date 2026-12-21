@@ -134,14 +134,14 @@
     "location": "Nacka Sporthall",
     "dateLabel": "Sun 20.Dec 19:00",
     "tipoff": "2026-12-20T19:00:00+01:00",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "upcoming",
-    "kogScore": null,
-    "opponentScore": null,
-    "pointDiff": null,
-    "result": null,
-    "hasStats": false
+    "homeScore": 77,
+    "awayScore": 76,
+    "status": "played",
+    "kogScore": 76,
+    "opponentScore": 77,
+    "pointDiff": -1,
+    "result": "loss",
+    "hasStats": true
   },
   {
     "matchId": 32726865,
