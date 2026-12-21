@@ -15,11 +15,11 @@
     "number": "13",
     "gamesPlayed": 7,
     "freeThrowsMade": 1,
-    "fieldGoalsMade": 15,
+    "fieldGoalsMade": 16,
     "threePointsMade": 5,
     "foulsMade": 4,
-    "totalPoints": 36,
-    "pointsPerGame": 5.1
+    "totalPoints": 38,
+    "pointsPerGame": 5.4
   },
   {
     "name": "Benjamin Nord Paskin",
@@ -81,11 +81,11 @@
     "number": "12",
     "gamesPlayed": 8,
     "freeThrowsMade": 13,
-    "fieldGoalsMade": 46,
+    "fieldGoalsMade": 45,
     "threePointsMade": 16,
     "foulsMade": 24,
-    "totalPoints": 121,
-    "pointsPerGame": 15.1
+    "totalPoints": 119,
+    "pointsPerGame": 14.9
   },
   {
     "name": "Joakim Walles",

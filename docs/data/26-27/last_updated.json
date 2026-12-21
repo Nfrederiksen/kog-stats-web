@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T00:08:23.469483+00:00",
+  "generatedAt": "2026-12-21T00:13:27.675723+00:00",
   "gamesProcessed": [],
   "playersTracked": 16,
   "teamRecords": {
@@ -29,7 +29,7 @@
     "mostPointsInGame": {
       "gameId": 32726862,
       "player": "Hawsoon Jobe",
-      "points": 27,
+      "points": 25,
       "opponent": "Skuru Basket",
       "dateLabel": "Sun 20.Dec 19:00",
       "tipoff": "2026-12-20T19:00:00+01:00"

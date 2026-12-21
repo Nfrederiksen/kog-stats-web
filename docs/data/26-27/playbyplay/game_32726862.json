@@ -4,7 +4,7 @@
   "homeOrAway": "away",
   "location": "Nacka Sporthall",
   "dateLabel": "Sun 20.Dec 19:00",
-  "note": "Official match protocol action ledger; scores home–away. Game-clock times and substitutions were not recorded.",
+  "note": "Official match protocol action ledger; scores home–away. Game-clock times and substitutions were not recorded. User correction: the KOG two at 58–47 belongs to Axel Forsberg #13, rather than Hawsoon Jobe #12.",
   "rosters": {
     "Opponent": {
       "0": "Simon Stenkvist",
@@ -588,7 +588,7 @@
     [
       3,
       "58-47",
-      "12",
+      "13",
       "KOG",
       "2p"
     ],
